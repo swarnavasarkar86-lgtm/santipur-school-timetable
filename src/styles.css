@@ -1909,3 +1909,112 @@ button { cursor: pointer; }
   .auth-actions .pop-btn { min-height: 40px; padding: 8px 16px; }
   .edit-switch-btn, .top-btn { min-height: 40px; }
 }
+
+/* =====================================================================
+   LIVE IST TIME BADGE, TODAY ROW & ACTIVE PERIOD HIGHLIGHTS
+   ===================================================================== */
+.grid-meta-left {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+.live-ist-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--pill-bg);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  font-size: 11px;
+  font-weight: 800;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.live-ist-pill.verified {
+  background: var(--present-bg);
+  color: var(--present-ink);
+  border-color: rgba(23, 102, 68, 0.25);
+}
+.live-ist-pill.offline {
+  color: var(--ink-muted);
+}
+.sunday-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--cell-absent-bg);
+  border: 1px solid var(--pill-active-border);
+  color: var(--p-accent-ink);
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.live-today-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--present-bg);
+  color: var(--present-ink);
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.jump-today-btn {
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--pill-active-border);
+  background: var(--pill-active-bg);
+  color: var(--pill-active-ink);
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: var(--ease);
+}
+.jump-today-btn:hover { transform: translateY(-1px); }
+
+/* Today row & current active period cell highlights */
+.rg-day.is-today {
+  background: var(--pill-active-bg);
+  border: 1.5px solid var(--pill-active-border);
+  color: var(--pill-active-ink);
+}
+.today-chip {
+  display: inline-block;
+  margin-top: 2px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: var(--absent-bg);
+  color: var(--absent-fg);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+}
+.rg-cell.is-current-period {
+  border: 2px solid var(--p-accent) !important;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.55), 0 6px 16px rgba(16, 40, 55, 0.16);
+}
+.now-chip {
+  position: absolute;
+  top: 4px;
+  right: 5px;
+  padding: 1px 5px;
+  border-radius: 99px;
+  background: var(--p-accent);
+  color: #FFFFFF;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  line-height: 1.25;
+}
+@media print {
+  .live-ist-pill, .sunday-pill, .live-today-pill, .jump-today-btn, .today-chip, .now-chip { display: none !important; }
+}

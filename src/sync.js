@@ -63,6 +63,16 @@
       _set = rtdb.set;
 
       const stateRef = _ref(_db, RTDB_PATH);
+      // Lock live IST time engine to Firebase server clock when connected
+      try {
+        rtdb.onValue(_ref(_db, ".info/serverTimeOffset"), (snap) => {
+          const off = snap.val();
+          if (typeof off === "number" && window.SPSLiveTime && typeof window.SPSLiveTime.applyServerOffset === "function") {
+            window.SPSLiveTime.applyServerOffset(off);
+          }
+        });
+      } catch (e) {}
+
       rtdb.onValue(
         stateRef,
         (snapshot) => {

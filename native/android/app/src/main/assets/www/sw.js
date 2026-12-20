@@ -2,14 +2,16 @@
    Santipur Public School — Offline Service Worker (sw.js)
    Uses relative ./ paths so it works cleanly on GitHub Pages subpaths
    (/santipur-school-timetable/) and standalone local servers.
+   NEVER caches time checks (HEAD, ?_t=, timeapi.io, worldtimeapi.org).
    ===================================================================== */
 
-const CACHE_NAME = "sps-timetable-v5";
+const CACHE_NAME = "sps-timetable-v6";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
   "./src/styles.css",
+  "./src/live-time.js",
   "./src/sync.js",
   "./src/app.js",
   "./assets/collab-logo-wide.png",
@@ -38,29 +40,40 @@ self.addEventListener("activate", (event) => {
 });
 
 self.addEventListener("fetch", (event) => {
-  if (event.request.method !== "GET") return;
-  const reqUrl = new URL(event.request.url);
-  // Only cache same-origin requests (never cache Firebase live endpoints)
+  const req = event.request;
+  const reqUrl = new URL(req.url);
+
+  // Network-only bypass for all live time checks (never return stale Date headers)
+  if (
+    req.method !== "GET" ||
+    reqUrl.searchParams.has("_t") ||
+    reqUrl.hostname.includes("timeapi.io") ||
+    reqUrl.hostname.includes("worldtimeapi.org")
+  ) {
+    event.respondWith(fetch(req, { cache: "no-store" }));
+    return;
+  }
+
+  // Only cache same-origin GET assets
   if (reqUrl.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(event.request).then((cached) => {
+    caches.match(req).then((cached) => {
       if (cached) {
-        // Refresh cache in background when online
-        fetch(event.request)
+        fetch(req)
           .then((res) => {
             if (res && res.ok) {
               const copy = res.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+              caches.open(CACHE_NAME).then((c) => c.put(req, copy));
             }
           })
           .catch(() => {});
         return cached;
       }
-      return fetch(event.request).then((res) => {
+      return fetch(req).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          caches.open(CACHE_NAME).then((c) => c.put(req, copy));
         }
         return res;
       });

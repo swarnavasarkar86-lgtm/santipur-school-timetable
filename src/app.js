@@ -3113,6 +3113,53 @@ function migrateTeacherIdentities(){
   if(STATE.teachers.ds_other) delete STATE.teachers.ds_other;
 }
 
+let _lastLiveDayKey = null;
+let _userManuallyPickedDay = false;
+let _liveTicker = null;
+
+function getLiveInfo(){
+  if(window.SPSLiveTime && typeof window.SPSLiveTime.getInfo === "function"){
+    return window.SPSLiveTime.getInfo();
+  }
+  const d = new Date();
+  const names = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+  const ds = names[d.getDay()];
+  return {
+    dayShort: ds,
+    dayKey: ds === "Sun" ? "Mon" : ds,
+    isSunday: ds === "Sun",
+    dateLabel: ds,
+    hhmm: "00:00",
+    minutesOfDay: d.getHours() * 60 + d.getMinutes(),
+    source: "offline",
+    verified: false
+  };
+}
+function timeToMinutes(hhmm){
+  if(!hhmm) return -1;
+  const [h, m] = hhmm.split(":").map(Number);
+  return h * 60 + m;
+}
+function currentActivePeriodId(day){
+  const info = getLiveInfo();
+  if(info.isSunday || info.dayKey !== day) return null;
+  const mins = info.minutesOfDay;
+  for(const p of periodsFor(day)){
+    const s = timeToMinutes(p.start), e = timeToMinutes(p.end);
+    if(mins >= s && mins < e) return p.id;
+  }
+  return null;
+}
+function buildLiveBadge(){
+  const info = getLiveInfo();
+  const dot = info.verified ? "● Live IST" : "○ Offline Clock";
+  return el("span", {
+    class: "live-ist-pill " + (info.verified ? "verified" : "offline"),
+    title: info.verified ? `Time verified via ${info.source} (Asia/Kolkata)` : "No internet — using device clock in Asia/Kolkata",
+    text: `${dot} • ${info.dateLabel}`
+  });
+}
+
 function loadState(){
   try{
     const rawStr = localStorage.getItem(LS_KEY);
@@ -3125,13 +3172,19 @@ function loadState(){
       STATE.absences = parsed.absences && typeof parsed.absences === "object" ? parsed.absences : {};
       STATE.overrides = parsed.overrides && typeof parsed.overrides === "object" ? parsed.overrides : {};
       if(STATE.theme !== "palette1" && STATE.theme !== "palette2") STATE.theme = "palette1";
-      if(!RAW.days.includes(STATE.currentDay)) STATE.currentDay = "Mon";
       if(!STATE.routines[STATE.selectedClass]) STATE.selectedClass = "X";
+      // Never restore yesterday's saved day — always snap to live IST day on startup
+      const live = getLiveInfo();
+      STATE.currentDay = live.dayKey;
+      _lastLiveDayKey = live.dayKey;
       migrateTeacherIdentities();
       return;
     }
   }catch(e){}
   STATE = freshState();
+  const live = getLiveInfo();
+  STATE.currentDay = live.dayKey;
+  _lastLiveDayKey = live.dayKey;
   migrateTeacherIdentities();
 }
 
@@ -3227,18 +3280,23 @@ function setAdminUnlocked(unlocked){
   }catch(e){}
 }
 function updateLockUI(){
-  const btn = $("#lockBtn");
-  if(!btn) return;
   const unlocked = isAdminUnlocked();
-  btn.classList.toggle("unlocked", unlocked);
-  btn.classList.toggle("locked", !unlocked);
-  btn.setAttribute("aria-pressed", String(unlocked));
-  btn.title = unlocked ? "Click to lock admin controls" : "Unlock admin controls";
-  const lbl = $("#lockBtnLabel");
-  if(lbl) lbl.textContent = unlocked ? "Admin • Lock" : "Unlock";
-  const ic = $("#lockIconClosed"), io = $("#lockIconOpen");
-  if(ic) ic.classList.toggle("hidden", unlocked);
-  if(io) io.classList.toggle("hidden", !unlocked);
+  const btn = $("#lockBtn");
+  if(btn){
+    btn.classList.toggle("unlocked", unlocked);
+    btn.classList.toggle("locked", !unlocked);
+    btn.setAttribute("aria-pressed", String(unlocked));
+    btn.title = unlocked ? "Click to lock admin controls" : "Unlock admin controls";
+    const lbl = $("#lockBtnLabel");
+    if(lbl) lbl.textContent = unlocked ? "Admin • Lock" : "Unlock";
+    const ic = $("#lockIconClosed"), io = $("#lockIconOpen");
+    if(ic) ic.classList.toggle("hidden", unlocked);
+    if(io) io.classList.toggle("hidden", !unlocked);
+  }
+  // Clean 2-tab pill when locked (Timetable & Teachers ONLY); reveal Edit Grid & Absent Desk when unlocked
+  const editTab = $("#dockEditBtn"), absentTab = $("#dockAbsentBtn");
+  if(editTab) editTab.classList.toggle("hidden", !unlocked);
+  if(absentTab) absentTab.classList.toggle("hidden", !unlocked);
 }
 function closeAuthModal(){
   _pendingAdminAction = null;
@@ -3704,14 +3762,22 @@ function renderDaysPeriodsGrid(){
   const grid = $("#registerGrid");
   grid.innerHTML = "";
 
-  // Left meta / edit mode hint
+  // Left meta / edit mode hint + live IST pill
+  const live = getLiveInfo();
+  const activePeriodId = currentActivePeriodId(live.dayKey);
   const leftMeta = $("#gridLeftMeta");
   leftMeta.innerHTML = "";
+  const leftWrap = el("div", { class: "grid-meta-left" });
   if(UI.editMode){
-    leftMeta.appendChild(el("span", { class: "edit-hint-banner", text: `Edit Mode ON — Click any period cell in ${classLabel(ck)} to change Subject, Teacher, or set Blank` }));
+    leftWrap.appendChild(el("span", { class: "edit-hint-banner", text: `Edit Mode ON — Click any period cell in ${classLabel(ck)} to edit` }));
   } else {
-    leftMeta.appendChild(el("span", { text: `${classLabel(ck)} • Weekly Register (Mon–Sat)` }));
+    leftWrap.appendChild(el("span", { text: `${classLabel(ck)} • Weekly Register (Mon–Sat)` }));
   }
+  leftWrap.appendChild(buildLiveBadge());
+  if(live.isSunday){
+    leftWrap.appendChild(el("span", { class: "sunday-pill", text: "Sunday (School Closed) • Showing Mon" }));
+  }
+  leftMeta.appendChild(leftWrap);
 
   // Live summary strip for current selected day
   const day = STATE.currentDay;
@@ -3764,20 +3830,25 @@ function renderDaysPeriodsGrid(){
   RAW.days.forEach((d, rIdx)=>{
     const rowPos = rIdx + 2;
     const isSat = d === "Sat";
+    const isTodayRow = !live.isSunday && d === live.dayKey;
     const satPeriods = isSat ? RAW.saturdayPeriods : null;
-    grid.appendChild(el("div", { class: "rg-day", style: `grid-column:1;grid-row:${rowPos};` }, [
+    grid.appendChild(el("div", { class: "rg-day" + (isTodayRow ? " is-today" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
       el("span", { text: DAY_FULL[d].toUpperCase() }),
-      isSat ? el("span", { class: "rg-day-sub", text: "Short Day" }) : null
+      isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : (isSat ? el("span", { class: "rg-day-sub", text: "Short Day" }) : null)
     ]));
 
     cols.forEach((c, cIdx)=>{
       const colPos = cIdx < 5 ? cIdx + 2 : cIdx + 3;
       const posStyle = `grid-column:${colPos};grid-row:${rowPos};`;
+      const isNowCell = isTodayRow && activePeriodId === c.id;
+      const nowCls = isNowCell ? " is-current-period" : "";
+      const nowBadge = isNowCell ? el("span", { class: "now-chip", text: "NOW" }) : null;
 
       // Assembly cell
       if(c.id === "assembly"){
         const asmTime = isSat ? "10:45–10:55" : "8:40–8:50";
-        grid.appendChild(el("div", { class: "rg-cell muted", style: posStyle }, [
+        grid.appendChild(el("div", { class: "rg-cell muted" + nowCls, style: posStyle }, [
+          nowBadge,
           el("span", { class: "c-time-tag", text: asmTime })
         ]));
         return;
@@ -3786,7 +3857,8 @@ function renderDaysPeriodsGrid(){
       // Zero period cell (before 1st period): Meditation Everyone
       if(c.id === "zero"){
         const zeroTime = isSat ? "10:55–11:00" : null;
-        grid.appendChild(el("div", { class: "rg-cell muted", style: posStyle }, [
+        grid.appendChild(el("div", { class: "rg-cell muted" + nowCls, style: posStyle }, [
+          nowBadge,
           el("div", { class: "c-subj", style: "font-size:10.5px;", text: "Meditation" }),
           el("div", { class: "c-teacher", style: "font-size:9.8px;", text: "Everyone" }),
           zeroTime ? el("span", { class: "c-time-tag", text: zeroTime }) : null
@@ -3854,9 +3926,10 @@ function renderDaysPeriodsGrid(){
 
       if((isAbs && !isProtectedCT) || cover){
         const box = el("div", {
-          class: "rg-cell " + (cover ? "is-covered" : "is-uncovered") + (UI.editMode ? " edit-ready" : ""),
+          class: "rg-cell " + (cover ? "is-covered" : "is-uncovered") + (UI.editMode ? " edit-ready" : "") + nowCls,
           style: posStyle
         });
+        if(nowBadge) box.appendChild(nowBadge);
         const topRow = el("div", { class: "c-top-row" }, [
           el("span", { class: "c-subj", text: cell.subject }),
           isAbs ? el("span", { class: "c-absent-pill", text: "ABSENT" }) : null
@@ -3890,9 +3963,10 @@ function renderDaysPeriodsGrid(){
         grid.appendChild(box);
       } else {
         const box = el("div", {
-          class: "rg-cell" + (c.pm ? " pm" : "") + (UI.editMode ? " edit-ready" : ""),
+          class: "rg-cell" + (c.pm ? " pm" : "") + (UI.editMode ? " edit-ready" : "") + nowCls,
           style: posStyle
         }, [
+          nowBadge,
           el("div", { class: "c-subj", text: cell.subject }),
           el("div", { class: "c-teacher", text: teacherName(cell.teacherId) }),
           satTimeHint ? el("span", { class: "c-time-tag", text: satTimeHint }) : null
@@ -3911,6 +3985,7 @@ function renderAbsentDesk(){
   const day = STATE.currentDay;
 
   // Day pills
+  const live = getLiveInfo();
   const dp = $("#absentDayPills");
   dp.innerHTML = "";
   RAW.days.forEach(d=>{
@@ -3919,7 +3994,7 @@ function renderAbsentDesk(){
       type: "button",
       class: "day-pill" + (d === day ? " active" : ""),
       text: count > 0 ? `${d} (${count})` : d,
-      onclick: () => { STATE.currentDay = d; renderAll(); }
+      onclick: () => { _userManuallyPickedDay = true; STATE.currentDay = d; renderAll(); }
     }));
   });
 
@@ -3940,7 +4015,7 @@ function renderAbsentDesk(){
   });
   fs.value = UI.partialFrom; ts.value = UI.partialTo;
 
-  // Summary strip
+  // Summary strip + Live Today / Jump to Today / Sunday pill
   const slots = affectedSlots(day);
   const absCount = absentTeacherIds(day).size;
   const covCount = slots.filter(s=>!!getCover(day, s.classKey, s.pid)).length;
@@ -3948,6 +4023,19 @@ function renderAbsentDesk(){
   const sum = $("#absentSummaryStrip");
   sum.innerHTML = "";
   sum.appendChild(el("span", { text: `${DAY_FULL[day]}:` }));
+  if(live.isSunday && day === "Mon"){
+    sum.appendChild(el("span", { class: "sunday-pill", text: "Sunday (School Closed) • Showing Mon" }));
+  } else if(day === live.dayKey){
+    sum.appendChild(el("span", { class: "live-today-pill", text: "● LIVE TODAY" }));
+  } else {
+    sum.appendChild(el("button", {
+      type: "button",
+      class: "jump-today-btn",
+      text: `Jump to Today (${live.dayKey})`,
+      onclick: () => { _userManuallyPickedDay = false; STATE.currentDay = live.dayKey; renderAll(); }
+    }));
+  }
+  sum.appendChild(buildLiveBadge());
   sum.appendChild(el("span", { text: `${absCount} Absent` }));
   sum.appendChild(el("span", { text: "•" }));
   sum.appendChild(el("span", { text: `${covCount} Covered` }));
@@ -4656,12 +4744,45 @@ function init(){
   rebuildCaches();
   wire();
   renderAll();
+
+  // Start Real Live Internet Time engine (IST / Asia/Kolkata)
+  if(window.SPSLiveTime && typeof window.SPSLiveTime.init === "function"){
+    window.SPSLiveTime.init((info)=>{
+      const changedDay = _lastLiveDayKey !== info.dayKey;
+      if(changedDay){
+        _lastLiveDayKey = info.dayKey;
+        if(!_userManuallyPickedDay){
+          STATE.currentDay = info.dayKey;
+        }
+      }
+      renderAll();
+    });
+  }
+  // 60-second tick for active period highlight & midnight IST rollover
+  if(_liveTicker) clearInterval(_liveTicker);
+  _liveTicker = setInterval(()=>{
+    const info = getLiveInfo();
+    if(_lastLiveDayKey && info.dayKey !== _lastLiveDayKey){
+      const prev = _lastLiveDayKey;
+      _lastLiveDayKey = info.dayKey;
+      if(STATE.currentDay === prev || !_userManuallyPickedDay){
+        STATE.currentDay = info.dayKey;
+        _userManuallyPickedDay = false;
+      }
+      showToast(`New day in IST: ${DAY_FULL[info.dayKey]}`);
+    }
+    if(UI.activeTab === "timetable" || UI.activeTab === "edit") renderDaysPeriodsGrid();
+    else if(UI.activeTab === "absent") renderAbsentDesk();
+  }, 60000);
+
   // Start optional Firebase RTDB live sync (falls back cleanly to localStorage)
   if(window.SPSSync && typeof window.SPSSync.init === "function"){
     window.SPSSync.init((remoteState)=>{
       if(!remoteState || typeof remoteState !== "object") return;
       _applyingRemote = true;
+      const keepDay = STATE.currentDay;
       STATE = Object.assign(freshState(), remoteState);
+      STATE.currentDay = keepDay;
       migrateTeacherIdentities();
       rebuildCaches();
       renderAll();

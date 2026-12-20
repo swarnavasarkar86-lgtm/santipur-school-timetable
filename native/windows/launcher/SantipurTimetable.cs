@@ -19,7 +19,7 @@ namespace SantipurTimetable
 {
     static class Program
     {
-        private const string APP_VERSION = "2026-27.4";
+        private const string APP_VERSION = "2026-27.5";
 
         [STAThread]
         static void Main()
