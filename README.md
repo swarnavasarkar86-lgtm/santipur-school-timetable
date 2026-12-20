@@ -1,0 +1,109 @@
+# Santipur Public School — Digital Timetable & Substitution Desk
+
+**CBSE Aff. No. 2430407 • Session 2026–27**  
+**Created by Sarkar Industries**
+
+Offline-first web app, installable PWA, **Android `.apk`**, and **Windows `.exe`** for viewing, editing, printing, and managing daily teacher substitutions across Classes I (Maitree) through Class X.
+
+---
+
+## Project Layout
+
+```text
+School timetable.Sarkar Industries/
+├── index.html                        ← Main web app (double-click to open offline)
+├── manifest.json                     ← PWA install manifest (relative ./ paths)
+├── sw.js                             ← Offline service worker (relative ./ paths)
+├── .nojekyll                         ← Keeps GitHub Pages from ignoring assets
+├── .gitignore                        ← Ignores OS junk and native build caches
+├── deploy-to-github.bat              ← 1-click commit & push to GitHub Pages
+├── rebuild-installers.bat            ← 1-click rebuild of .apk & .exe into installers/
+├── README.md                         ← This guide
+├── src/
+│   ├── styles.css                    ← Palette 1 & 2, frosted glass UI, responsive PC/phone, print CSS
+│   ├── app.js                        ← Complete RAW data, Edit Mode, Absent Desk, optional password lock
+│   └── sync.js                       ← Firebase RTDB v10 live sync + automatic localStorage fallback
+├── assets/
+│   ├── school-emblem.png             ← Circular Santipur Public School emblem (cleaned)
+│   ├── icon-192.png                  ← 192×192 PWA icon
+│   ├── icon-512.png                  ← 512×512 PWA icon
+│   ├── sarkar-industries.png         ← Cropped Sarkar Industries logo (sparkle removed)
+│   └── wallpaper.jpg                 ← Background wallpaper (< 100 KB for fast mobile loads)
+├── backups/
+│   └── raw-timetable-data.json       ← Clean JSON backup of all 2026–27 routines
+├── installers/
+│   ├── Santipur-Timetable-Android.apk ← Ready-to-install Android app (minSdk 23, targetSdk 35)
+│   └── Santipur-Timetable-Windows.exe ← Standalone portable Windows app (emblem icon embedded)
+└── native/
+    ├── android/                      ← Minimal WebView project (Kotlin/Gradle + offline assets)
+    └── windows/                      ← Tauri v2 scaffold + standalone C# WinForms launcher
+```
+
+---
+
+## 1. Quick Start (Office PC / Phone / Tablet)
+
+- **Web (Offline):** Double-click **`index.html`** inside this folder.
+- **Windows App:** Double-click **`installers\Santipur-Timetable-Windows.exe`** — it works standalone even if copied solo to a USB drive and opens in a dedicated app window with the school emblem icon.
+- **Android App:** Copy **`installers\Santipur-Timetable-Android.apk`** to any Android phone/tablet (Android 6.0+) and tap to install (enable *Install unknown apps* if prompted). Everything runs 100% offline, and clicking **Print / PDF** opens Android's native Print / Save-as-PDF sheet.
+
+All local changes are saved automatically in browser storage under key **`spstt_state_v1`**.
+
+---
+
+## 2. Everyday Controls
+
+- **Timetable:** Full single-screen horizontal **Days × Periods** register (`Assembly` → `Zero: Meditation Everyone` → `1st`–`4th` → `BREAK / RECESS` → `5th`–`7th` → `CTP`, plus Saturday's short schedule). Fits cleanly with the 4-tab pill dock with zero scrolling on PC/laptop/projector screens (`1280×720`, `1366×768`, `1440×900+`).
+- **Edit Grid (or `Edit Mode` switch):** Click any period cell to change **Subject**, swap **Teacher** (free teachers listed first), or mark **Blank / Free**.
+- **Absent Desk (2 Clicks):**
+  1. Pick the day (`Mon`–`Sat`), choose **Full Day** or **Part of Day**, and tap absent teacher cards.
+  2. Click **`⚡ Auto-Assign Cover`**.
+  - Tap the **pencil icon** on any affected cell to change the substitute in 1 click.
+- **Teachers:** View any teacher's Mon–Sat schedule, weekly periods, covers today, and crisp green **FREE** slots.
+- **Palette 1 | Palette 2:** Toggle between **Sage & Vermilion** (`#9DBDB8 / #F0E7D6 / #EA2E00`) and **Lavender & Indigo** (`#EAF0FE / #9787F4 / #2D274B`).
+- **Print / PDF:** Ink-friendly white A4 landscape sheet with black borders and daily substitution summary.
+- **Sarkar Industries Credit:** Click **`Created by Sarkar Industries`** in the bottom-right corner to enlarge the logo; click anywhere (or press `Esc`) to minimize.
+
+---
+
+## 3. Safe Editing in Notepad
+
+Every source file is plain UTF-8 text with clean indentation (no minification):
+
+- **Edit teacher names or default routines:** Open `src/app.js` in Notepad and edit `const RAW = { ... };`.
+  - If your browser already saved older routines in `localStorage`, clear site data (or run `localStorage.removeItem("spstt_state_v1")` in DevTools Console) to reload fresh defaults.
+- **Admin Password Lock (Active by Default — SHA-256):** Open `src/app.js` in Notepad and find `ADMIN_PASSWORD_HASH`.
+  - **Public (no password):** `Timetable` and `Teachers` views.
+  - **Protected:** `Edit Grid`, `Edit Mode`, `Absent Desk`, `Auto-Assign Cover`, `Clear Absent`, `Quick Reset`, and inline edit/reassign pencils.
+  - Password is verified via SHA-256 (with a pure-JS fallback so it works offline over `file://` too) and never stored in plaintext in the UI or code.
+  - Unlock state is stored in `sessionStorage` (`sps_admin_unlocked_v1`) and clears immediately when you click **`Admin • Lock`** in the top bar or close the browser/app.
+- **Edit colors, font sizes, or spacing:** Open `src/styles.css` in Notepad.
+- **After making edits:** Double-click **`rebuild-installers.bat`** to refresh `installers\Santipur-Timetable-Android.apk` and `installers\Santipur-Timetable-Windows.exe`.
+
+---
+
+## 4. Optional Live Cloud Sync (Firebase RTDB v10)
+
+By default the app runs **100% offline** using `localStorage` (`spstt_state_v1`). To sync absences and edits live across multiple PCs and phones:
+
+1. Create a free Firebase project at <https://console.firebase.google.com/>.
+2. Create a **Realtime Database**.
+3. Open `src/sync.js` in Notepad and paste your web app's config values into `FIREBASE_CONFIG` (especially `databaseURL`).
+4. When online, edits sync automatically across devices; when offline, it falls back seamlessly to `localStorage`.
+
+---
+
+## 5. Deploying to GitHub Pages (`santipur-school-timetable`)
+
+1. Install [Git for Windows](https://git-scm.com/download/win) if not already installed.
+2. Create a new repository on GitHub named **`santipur-school-timetable`**.
+3. Double-click **`deploy-to-github.bat`** inside this folder and paste your repository URL when prompted.
+4. On GitHub, go to **Settings → Pages → Source: Deploy from a branch → Branch: `main` / `/ (root)` → Save**.
+5. Because `.nojekyll` is already included and all paths in `index.html`, `manifest.json`, and `sw.js` use relative `./` references, your PWA goes live at:
+   `https://<your-username>.github.io/santipur-school-timetable/`
+
+---
+
+## 6. Data Backup
+
+Keep a copy of **`backups/raw-timetable-data.json`** on a USB drive or school Google Drive. It contains the clean baseline of all 14 classes, 31 salutation-free teacher records, period timings, and alias mappings for Session 2026–27.

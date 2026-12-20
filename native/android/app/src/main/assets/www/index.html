@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="palette1">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Santipur Public School — Timetable &amp; Substitution Desk</title>
+  <meta name="description" content="Offline-first Digital Timetable, Inline Routine Editor, and 2-Click Teacher Substitution Desk for Santipur Public School (CBSE Aff. No. 2430407, Session 2026-27).">
+  <meta name="theme-color" content="#9DBDB8" id="metaThemeColor">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SPS Timetable">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./assets/favicon.png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./src/styles.css">
+</head>
+<body>
+
+<div class="stage">
+  <div class="window-shell">
+    <!-- COMPACT TOP BAR -->
+    <header class="topbar">
+      <div class="brand-group">
+        <img class="school-emblem" src="./assets/school-emblem.png" alt="Santipur Public School Emblem">
+        <div class="brand-text">
+          <div class="brand-title-line">
+            <input type="text" id="schoolName" class="school-name-input" aria-label="School name">
+            <span class="brand-badge">Timetable &amp; Substitution Desk</span>
+          </div>
+          <div class="brand-sub">
+            <span>A Senior Secondary School • CBSE Aff. No.</span>
+            <input type="text" id="schoolCBSE" class="meta-input" aria-label="CBSE affiliation number">
+            <span>• Session</span>
+            <input type="text" id="schoolSession" class="meta-input session" aria-label="Academic session">
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-controls">
+        <!-- Class Dropdown -->
+        <div class="class-select-wrap">
+          <select id="classSelect" class="class-select" aria-label="Select class"></select>
+          <svg class="class-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </div>
+
+        <!-- Edit Mode Switch -->
+        <button type="button" class="edit-switch-btn" id="editModeBtn" role="switch" aria-checked="false" title="Click any timetable cell to edit subject, teacher, or mark blank">
+          <span class="switch-track"><span class="switch-thumb"></span></span>
+          <span>Edit Mode</span>
+        </button>
+
+        <!-- Palette 1 | Palette 2 Toggle -->
+        <div class="palette-toggle" id="paletteToggle" role="group" aria-label="Color palette">
+          <button type="button" class="palette-opt" data-palette="palette1" title="Palette 1 — Sage &amp; Vermilion">
+            <span class="chip-group" aria-hidden="true">
+              <span class="chip" style="background:#9DBDB8"></span>
+              <span class="chip" style="background:#F0E7D6"></span>
+              <span class="chip" style="background:#EA2E00"></span>
+            </span>
+            <span>Palette 1</span>
+          </button>
+          <button type="button" class="palette-opt" data-palette="palette2" title="Palette 2 — Lavender &amp; Indigo">
+            <span class="chip-group" aria-hidden="true">
+              <span class="chip" style="background:#EAF0FE"></span>
+              <span class="chip" style="background:#9787F4"></span>
+              <span class="chip" style="background:#2D274B"></span>
+            </span>
+            <span>Palette 2</span>
+          </button>
+        </div>
+
+        <!-- Print / PDF & Quick Reset -->
+        <button type="button" class="top-btn" id="printBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+        <button type="button" class="top-btn" id="fullscreenBtn" title="Toggle edge-to-edge fullscreen mode" aria-pressed="false">
+          <svg id="fsIconExpand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="15 3 21 3 21 9"></polyline>
+            <polyline points="9 21 3 21 3 15"></polyline>
+            <line x1="21" y1="3" x2="14" y2="10"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <svg id="fsIconCompress" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="4 14 10 14 10 20"></polyline>
+            <polyline points="20 10 14 10 14 4"></polyline>
+            <line x1="14" y1="10" x2="21" y2="3"></line>
+            <line x1="3" y1="21" x2="10" y2="14"></line>
+          </svg>
+          <span id="fsBtnLabel">Fullscreen</span>
+        </button>
+        <button type="button" class="top-btn" id="resetBtn" title="Reset all absences and cover assignments">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+            <polyline points="3 3 3 8 8 8"></polyline>
+          </svg>
+          <span>Quick Reset</span>
+        </button>
+        <button type="button" class="top-btn lock-btn" id="lockBtn" title="Unlock or Lock Admin Controls" aria-pressed="false">
+          <svg id="lockIconClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+          <svg id="lockIconOpen" class="hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+          </svg>
+          <span id="lockBtnLabel">Unlock</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- VIEW 1 & 2: TIMETABLE / EDIT GRID (Days × Periods) -->
+    <section class="view-pane" id="pane-grid">
+      <div class="grid-meta-bar">
+        <div id="gridLeftMeta"></div>
+        <div class="summary-strip" id="gridSummaryStrip"></div>
+      </div>
+      <div class="register-scroll">
+        <div class="register-grid" id="registerGrid"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: ABSENT DESK (2-Click Absent & Auto-Assign Cover) -->
+    <section class="view-pane hidden" id="pane-absent">
+      <div class="absent-toolbar">
+        <div class="day-pills" id="absentDayPills" role="group" aria-label="Select day for absences"></div>
+        <div class="absent-controls">
+          <div class="search-wrap">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="search" id="absentSearch" class="search-input" placeholder="Search teacher or subject..." aria-label="Search teacher or subject">
+          </div>
+          <div class="seg-toggle" id="absenceModeToggle" role="group" aria-label="Absence duration">
+            <button type="button" class="seg-btn active" data-mode="full">Full Day</button>
+            <button type="button" class="seg-btn" data-mode="partial">Part of Day</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="partial-bar hidden" id="partialBar">
+        <span>Absent From</span>
+        <select id="absFromSelect" aria-label="From period"></select>
+        <span>To</span>
+        <select id="absToSelect" aria-label="To period"></select>
+        <span style="color:var(--ink-faint);font-weight:600;">— Tap a teacher card below to mark partial absence</span>
+      </div>
+
+      <div class="absent-cta-bar">
+        <div class="summary-strip" id="absentSummaryStrip"></div>
+        <div class="cta-group">
+          <button type="button" class="cta-primary" id="autoAssignBtn">⚡ Auto-Assign Cover</button>
+          <button type="button" class="cta-secondary" id="clearAbsentBtn">Clear Absent</button>
+        </div>
+      </div>
+
+      <div class="teacher-cards" id="teacherCardsGrid"></div>
+
+      <div class="affected-box" id="affectedBox"></div>
+    </section>
+
+    <!-- VIEW 4: TEACHERS (Quick Schedule & Free-Period Lookup) -->
+    <section class="view-pane hidden" id="pane-teachers">
+      <div class="teacher-view-head">
+        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+          <div class="class-select-wrap">
+            <select id="teacherLookupSelect" class="class-select" style="min-width:220px;" aria-label="Select teacher"></select>
+            <svg class="class-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </div>
+          <div class="day-pills" id="teacherDayPills" role="group" aria-label="Highlight day"></div>
+        </div>
+        <div class="stat-pills" id="teacherStatPills"></div>
+      </div>
+      <div class="register-scroll">
+        <div class="register-grid" id="teacherRegisterGrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- BOTTOM BAR: Centered Pill Dock + Subtle Sarkar Industries Credit -->
+  <div class="bottom-bar">
+    <nav class="dock-wrap" aria-label="Primary navigation">
+      <div class="dock" id="dockNav">
+        <button type="button" class="dock-btn" data-tab="timetable">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+            <line x1="9" y1="4" x2="9" y2="20"></line>
+          </svg>
+          <span>Timetable</span>
+        </button>
+        <button type="button" class="dock-btn" data-tab="edit">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path>
+          </svg>
+          <span>Edit Grid</span>
+        </button>
+        <button type="button" class="dock-btn" data-tab="absent">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <line x1="17" y1="8" x2="22" y2="13"></line>
+            <line x1="22" y1="8" x2="17" y2="13"></line>
+          </svg>
+          <span>Absent Desk</span>
+          <span class="dock-count hidden" id="dockAbsentCount">0</span>
+        </button>
+        <button type="button" class="dock-btn" data-tab="teachers">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>
+          <span>Teachers</span>
+        </button>
+      </div>
+    </nav>
+
+    <footer class="creator-footer">
+      <button type="button" class="creator-badge" id="creatorBadgeBtn" aria-expanded="false" aria-controls="logoLightbox" title="Click to enlarge Sarkar Industries logo">
+        <span>Created by</span>
+        <img class="creator-logo" src="./assets/sarkar-industries.png" alt="Sarkar Industries">
+      </button>
+    </footer>
+  </div>
+</div>
+
+<!-- Enlarged Sarkar Industries Logo Overlay -->
+<div class="logo-lightbox" id="logoLightbox" role="dialog" aria-modal="true" aria-label="Sarkar Industries logo">
+  <div class="logo-lightbox-card">
+    <img class="logo-lightbox-img" src="./assets/sarkar-industries.png" alt="Sarkar Industries">
+    <span class="logo-lightbox-hint">Created by Sarkar Industries • Click to minimize</span>
+  </div>
+</div>
+
+<!-- Admin Password Lock Modal -->
+<div class="auth-backdrop hidden" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <form class="auth-card" id="authForm" autocomplete="off">
+    <div class="auth-head">
+      <div class="auth-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+        </svg>
+      </div>
+      <div>
+        <h2 class="auth-title" id="authTitle">Admin Password Required</h2>
+        <p class="auth-sub" id="authSub">Enter password to unlock editing &amp; substitution controls.</p>
+      </div>
+    </div>
+    <input type="password" id="authInput" class="field-input" placeholder="Enter admin password" aria-label="Admin password">
+    <div class="auth-error hidden" id="authError" role="alert">Incorrect password. Please try again.</div>
+    <div class="auth-actions">
+      <button type="button" class="pop-btn" id="authCancelBtn">Cancel</button>
+      <button type="submit" class="pop-btn primary" id="authSubmitBtn">Unlock</button>
+    </div>
+  </form>
+</div>
+
+<!-- Shared Inline Popover Backdrop & Popover -->
+<div class="pop-backdrop hidden" id="popBackdrop"></div>
+<div class="popover hidden" id="inlinePopover" role="dialog" aria-modal="true"></div>
+<datalist id="subjectSuggestions"></datalist>
+
+<!-- Toast Feedback -->
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- Ink-Friendly Print / PDF Sheet -->
+<section class="print-sheet" id="printSheet" aria-hidden="true"></section>
+
+  <script src="./src/sync.js"></script>
+  <script src="./src/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

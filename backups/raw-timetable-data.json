@@ -1,0 +1,2982 @@
+{
+  "school": {
+    "name": "SANTIPUR PUBLIC SCHOOL",
+    "cbse": "2430407",
+    "session": "2026-27"
+  },
+  "days": [
+    "Mon",
+    "Tue",
+    "Wed",
+    "Thu",
+    "Fri",
+    "Sat"
+  ],
+  "weekdayPeriods": [
+    {
+      "id": "assembly",
+      "label": "Assembly",
+      "start": "08:40",
+      "end": "08:50",
+      "teaching": false,
+      "coverable": false
+    },
+    {
+      "id": "zero",
+      "label": "Zero",
+      "start": "08:50",
+      "end": "09:00",
+      "teaching": false,
+      "coverable": false
+    },
+    {
+      "id": "p1",
+      "label": "P1",
+      "start": "09:00",
+      "end": "09:40",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p2",
+      "label": "P2",
+      "start": "09:40",
+      "end": "10:20",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p3",
+      "label": "P3",
+      "start": "10:20",
+      "end": "11:00",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "recess",
+      "label": "Recess",
+      "start": "11:00",
+      "end": "11:30",
+      "teaching": false,
+      "coverable": false
+    },
+    {
+      "id": "p4",
+      "label": "P4",
+      "start": "11:30",
+      "end": "12:10",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p5",
+      "label": "P5",
+      "start": "12:10",
+      "end": "12:50",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p6",
+      "label": "P6",
+      "start": "12:50",
+      "end": "13:30",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p7",
+      "label": "P7",
+      "start": "13:30",
+      "end": "14:10",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "ctp",
+      "label": "CTP",
+      "start": "14:10",
+      "end": "14:20",
+      "teaching": false,
+      "coverable": false
+    }
+  ],
+  "saturdayPeriods": [
+    {
+      "id": "assembly",
+      "label": "Assembly",
+      "start": "10:45",
+      "end": "10:55",
+      "teaching": false,
+      "coverable": false
+    },
+    {
+      "id": "zero",
+      "label": "Zero",
+      "start": "10:55",
+      "end": "11:00",
+      "teaching": false,
+      "coverable": false
+    },
+    {
+      "id": "p1",
+      "label": "P1",
+      "start": "11:00",
+      "end": "11:40",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p2",
+      "label": "P2",
+      "start": "11:40",
+      "end": "12:20",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p3",
+      "label": "P3",
+      "start": "12:20",
+      "end": "13:00",
+      "teaching": true,
+      "coverable": true
+    },
+    {
+      "id": "p4",
+      "label": "P4",
+      "start": "13:00",
+      "end": "13:40",
+      "teaching": true,
+      "coverable": true
+    }
+  ],
+  "aliases": {
+    "SI": "soudio_indra",
+    "S.I.": "soudio_indra",
+    "SG": "sanchita_goswami",
+    "S GOSWAMI": "sanchita_goswami",
+    "S.GOSWAMI": "sanchita_goswami",
+    "MP": "mousumi_paul",
+    "AB": "aindrila_basu",
+    "A.B.": "aindrila_basu",
+    "MK": "modhusudan_karmakar",
+    "RN": "rajib_nandi",
+    "PJ": "panchanan_jana",
+    "BS": "b_sardar",
+    "B.SARDAR": "b_sardar",
+    "DK": "dk",
+    "SS": "ss",
+    "DD": "d_das",
+    "D.DAS": "d_das",
+    "RM": "rm",
+    "R.M.": "rm",
+    "AS": "as",
+    "DC": "dc",
+    "SB": "sb",
+    "S.B.": "sb",
+    "SDS": "sds",
+    "CR": "c_roy",
+    "C.ROY": "c_roy",
+    "MG": "madhurima_goswami",
+    "AM": "am",
+    "T.PAUL": "t_paul",
+    "B.SAHA": "b_saha",
+    "R.ROY": "r_roy",
+    "R ROY": "r_roy",
+    "I.GUPTA": "i_gupta",
+    "PRATIMA MA'AM": "pratima_maam",
+    "SUTAPA MA'AM": "ds_beng",
+    "SANGHITA MA'AM": "sanghita_maam",
+    "PRINCIPAL": "principal",
+    "S.BISWAS": "s_biswas",
+    "R.P.": "rp",
+    "SD": "ds_beng",
+    "DS": "ds_debojyoti"
+  },
+  "teachers": {
+    "soudio_indra": {
+      "name": "Soudio Indra"
+    },
+    "sanchita_goswami": {
+      "name": "Sanchita Goswami"
+    },
+    "mousumi_paul": {
+      "name": "Mousumi Paul"
+    },
+    "aindrila_basu": {
+      "name": "Aindrila Basu"
+    },
+    "modhusudan_karmakar": {
+      "name": "Modhusudan Karmakar"
+    },
+    "rajib_nandi": {
+      "name": "Rajib Nandi"
+    },
+    "panchanan_jana": {
+      "name": "Panchanan Jana"
+    },
+    "b_sardar": {
+      "name": "Bishwanath Sardar"
+    },
+    "dk": {
+      "name": "Dipmita Karmakar"
+    },
+    "ss": {
+      "name": "Subhadeep Shina"
+    },
+    "d_das": {
+      "name": "Dipa Das"
+    },
+    "rm": {
+      "name": "Rajkumar Mondol"
+    },
+    "as": {
+      "name": "Arup Sarkar"
+    },
+    "dc": {
+      "name": "DC (likely Dipannita Chakraborty)"
+    },
+    "sb": {
+      "name": "Sitesh Basak"
+    },
+    "sds": {
+      "name": "Sadhin Sil"
+    },
+    "c_roy": {
+      "name": "C. Roy"
+    },
+    "madhurima_goswami": {
+      "name": "Madhurima Math Goswami"
+    },
+    "ds_beng": {
+      "name": "Sutapa Das"
+    },
+    "am": {
+      "name": "AM"
+    },
+    "t_paul": {
+      "name": "T. Paul"
+    },
+    "b_saha": {
+      "name": "B. Saha"
+    },
+    "r_roy": {
+      "name": "R. Roy"
+    },
+    "i_gupta": {
+      "name": "Isha Gupta"
+    },
+    "pratima_maam": {
+      "name": "Pratima"
+    },
+    "sanghita_maam": {
+      "name": "Sanghita"
+    },
+    "principal": {
+      "name": "Principal"
+    },
+    "s_biswas": {
+      "name": "S. Biswas"
+    },
+    "rp": {
+      "name": "R.P."
+    },
+    "ds_debojyoti": {
+      "name": "Debojyoti Sadhukhan"
+    },
+    "soumya_ghosh": {
+      "name": "Soumya Ghosh"
+    }
+  },
+  "classMeta": [
+    [
+      "I-Maitree",
+      "Class I — Maitree",
+      "I"
+    ],
+    [
+      "I-Samya",
+      "Class I — Samya",
+      "I"
+    ],
+    [
+      "II-Maitree",
+      "Class II — Maitree",
+      "II"
+    ],
+    [
+      "II-Samya",
+      "Class II — Samya",
+      "II"
+    ],
+    [
+      "III-Maitree",
+      "Class III — Maitree",
+      "III"
+    ],
+    [
+      "III-Samya",
+      "Class III — Samya",
+      "III"
+    ],
+    [
+      "IV-Maitree",
+      "Class IV — Maitree",
+      "IV"
+    ],
+    [
+      "IV-Samya",
+      "Class IV — Samya",
+      "IV"
+    ],
+    [
+      "V",
+      "Class V",
+      "V"
+    ],
+    [
+      "VI",
+      "Class VI",
+      "VI"
+    ],
+    [
+      "VII",
+      "Class VII",
+      "VII"
+    ],
+    [
+      "VIII",
+      "Class VIII",
+      "VIII"
+    ],
+    [
+      "IX",
+      "Class IX",
+      "IX"
+    ],
+    [
+      "X",
+      "Class X",
+      "X"
+    ]
+  ],
+  "routines": {
+    "I-Maitree": {
+      "homeroom": "soudio_indra",
+      "Mon": {
+        "p1": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p5": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p6": {
+          "subject": "LIB",
+          "code": "SS"
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p4": {
+          "subject": "COMP",
+          "code": "DK"
+        },
+        "p5": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p6": {
+          "subject": "HW",
+          "code": "AM"
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "SI"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true
+        },
+        "p6": {
+          "subject": "WE",
+          "code": "SG"
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p5": {
+          "subject": "READING",
+          "code": "DS"
+        },
+        "p6": {
+          "subject": "L.SKILL",
+          "code": "SS"
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p2": {
+          "subject": "GK",
+          "code": "SS"
+        },
+        "p3": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        },
+        "p4": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        },
+        "p5": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        },
+        "p6": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p2": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p3": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p4": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        }
+      },
+      "note": "Saturday routine not present in source document — verify and enter via Paste/Edit Routines. Wed P5/P6 and Fri P3-P6 (DDMR/WE/HAPPY HOURS) placements are a best-effort reconstruction from out-of-sequence text in the source PDF — verify."
+    },
+    "I-Samya": {
+      "homeroom": "sanchita_goswami",
+      "Mon": {
+        "p1": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SG"
+        },
+        "p5": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p6": {
+          "subject": "READING",
+          "code": "DS"
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p4": {
+          "subject": "PHE",
+          "code": "T.PAUL"
+        },
+        "p5": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p6": {
+          "subject": "COMP",
+          "code": "DK"
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "SG"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SG"
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true
+        },
+        "p6": {
+          "subject": "WE",
+          "code": "DK"
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "SI"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p4": {
+          "subject": "GK",
+          "code": "SS"
+        },
+        "p5": {
+          "subject": "L.SKILL",
+          "code": "SG"
+        },
+        "p6": {
+          "subject": "HW",
+          "code": "DK"
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p2": {
+          "subject": "BENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        },
+        "p4": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        },
+        "p5": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        },
+        "p6": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p2": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p3": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p4": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        }
+      },
+      "note": "Saturday routine not present in source document — verify. Wed P5/P6 and Fri P3-P6 placements reconstructed from out-of-sequence source text — verify."
+    },
+    "II-Maitree": {
+      "homeroom": "mousumi_paul",
+      "Mon": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p2": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p5": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p6": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "MP"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p5": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p6": {
+          "subject": "WE",
+          "code": "AM"
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p3": {
+          "subject": "COMP",
+          "code": "DK"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p5": {
+          "subject": "READING",
+          "code": "PRATIMA MA'AM"
+        },
+        "p6": {
+          "subject": "GK",
+          "code": "SG"
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p4": {
+          "subject": "HW",
+          "code": "AM"
+        },
+        "p5": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p6": {
+          "subject": "L.SKILL",
+          "code": "SUTAPA MA'AM"
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p2": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p3": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p4": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        }
+      },
+      "note": "Saturday not present in source. Mon P5/P6 and Tue P5/P6 blanks: DDMR/HAPPY HOURS placement is a best-effort guess from trailing out-of-order tokens in source PDF — verify via Paste/Edit Routines."
+    },
+    "II-Samya": {
+      "homeroom": "aindrila_basu",
+      "Mon": {
+        "p1": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p2": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p2": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p4": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p5": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p6": {
+          "subject": "HAPPY HOURS",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "AM"
+        },
+        "p2": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p3": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p5": {
+          "subject": "L.SKILL",
+          "code": "MG"
+        },
+        "p6": {
+          "subject": "READING",
+          "code": "B.SAHA"
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p2": {
+          "subject": "EVS",
+          "code": "AB"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p5": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p6": {
+          "subject": "PHE",
+          "code": "BS"
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "BENG",
+          "code": "MP"
+        },
+        "p2": {
+          "subject": "GK",
+          "code": "SS"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "AM"
+        },
+        "p4": {
+          "subject": "HW",
+          "code": "MG"
+        },
+        "p5": {
+          "subject": "ENG",
+          "code": "MP"
+        },
+        "p6": {
+          "subject": "WE",
+          "code": "SG"
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p2": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p3": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p4": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        }
+      },
+      "note": "Saturday not present in source. Mon P5/P6, Tue P5/P6 blanks: DDMR/HAPPY HOURS placement reconstructed — verify."
+    },
+    "III-Maitree": {
+      "homeroom": "modhusudan_karmakar",
+      "Mon": {
+        "p1": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p2": {
+          "subject": "MENTAL MATH",
+          "code": "RM"
+        },
+        "p3": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p4": {
+          "subject": "HW",
+          "code": "SUTAPA MA'AM"
+        },
+        "p5": {
+          "subject": "ENG Grammar",
+          "code": "PJ"
+        },
+        "p6": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p7": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p2": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p3": {
+          "subject": "L.SKILL",
+          "code": "MG"
+        },
+        "p4": {
+          "subject": "ENG Course Book",
+          "code": "PJ"
+        },
+        "p5": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p6": {
+          "subject": "READING",
+          "code": "PRATIMA MA'AM"
+        },
+        "p7": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "MK"
+        },
+        "p2": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p3": {
+          "subject": "ENG Grammar",
+          "code": "PJ"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p5": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "MENTAL MATH",
+          "code": "MK"
+        },
+        "p2": {
+          "subject": "WE",
+          "code": "DK"
+        },
+        "p3": {
+          "subject": "ENG Course Book",
+          "code": "PJ"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p5": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p6": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p7": {
+          "subject": "GK",
+          "code": "PJ"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p2": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p3": {
+          "subject": "ENG Work Book",
+          "code": "PJ"
+        },
+        "p4": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p5": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p2": {
+          "subject": "ENG Course Book",
+          "code": "PJ"
+        },
+        "p3": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "AS"
+        }
+      },
+      "note": "Wed/Fri P6-P7 blank (short day) per source. Saturday 'Club Activity'/DDMR noted in source below the grid but not placed to a specific period — verify."
+    },
+    "III-Samya": {
+      "homeroom": "as",
+      "Mon": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p3": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p4": {
+          "subject": "ENG Grammar",
+          "code": "PJ"
+        },
+        "p5": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p6": {
+          "subject": "GK",
+          "code": "MG"
+        },
+        "p7": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p3": {
+          "subject": "MENTAL MATH",
+          "code": "MK"
+        },
+        "p4": {
+          "subject": "L.SKILL",
+          "code": "DS"
+        },
+        "p5": {
+          "subject": "ENG Course Book",
+          "code": "PJ"
+        },
+        "p6": {
+          "subject": "WE",
+          "code": "SG"
+        },
+        "p7": {
+          "subject": "READING",
+          "code": "D.DAS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "AS"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p3": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p4": {
+          "subject": "HW",
+          "code": "MG"
+        },
+        "p5": {
+          "subject": "ENG Grammar",
+          "code": "PJ"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p3": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p4": {
+          "subject": "MENTAL MATH",
+          "code": "MK"
+        },
+        "p5": {
+          "subject": "ENG Course Book",
+          "code": "PJ"
+        },
+        "p6": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p7": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        },
+        "p3": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p4": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p5": {
+          "subject": "ENG Work Book",
+          "code": "PJ"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "EVS",
+          "code": "AS"
+        },
+        "p2": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p3": {
+          "subject": "ENG Course Book",
+          "code": "PJ"
+        },
+        "p4": {
+          "subject": "BENG Text",
+          "code": "SUTAPA MA'AM"
+        }
+      },
+      "note": "Homeroom 'AS' = Arup Sarkar per source header, but alias table maps AS->AS (unresolved). Recommend merging 'as' -> 'Arup Sarkar' in Alias Manager after verification. Tue P4 'DS' is bucketed as ds_other (unresolved), NOT auto-merged with Sutapa Das."
+    },
+    "IV-Maitree": {
+      "homeroom": "dc",
+      "Mon": {
+        "p1": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SB"
+        },
+        "p3": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p4": {
+          "subject": "COMP",
+          "code": "MK"
+        },
+        "p5": {
+          "subject": "LSKILL",
+          "code": "SG"
+        },
+        "p6": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p7": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p2": {
+          "subject": "BENG Grammar",
+          "code": "SB"
+        },
+        "p3": {
+          "subject": "GK",
+          "code": "PJ"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p5": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p6": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p7": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "DC"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SB"
+        },
+        "p3": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p5": {
+          "subject": "READING",
+          "code": "PRATIMA MA'AM"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p2": {
+          "subject": "BENG Grammar",
+          "code": "SB"
+        },
+        "p3": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p5": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p6": {
+          "subject": "HW",
+          "code": "MP"
+        },
+        "p7": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p2": {
+          "subject": "BENG Text",
+          "code": "SB"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p5": {
+          "subject": "WE",
+          "code": "SG"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p3": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p4": {
+          "subject": "BENG Grammar",
+          "code": "SB"
+        }
+      },
+      "note": "'DC' matches homeroom teacher Dipannita Chakraborty — recommend confirming/merging in Alias Manager."
+    },
+    "IV-Samya": {
+      "homeroom": "sb",
+      "Mon": {
+        "p1": {
+          "subject": "BENG Text",
+          "code": "SB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p3": {
+          "subject": "GK",
+          "code": "PJ"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "SDS"
+        },
+        "p5": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p6": {
+          "subject": "READING",
+          "code": "I.GUPTA"
+        },
+        "p7": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "BENG Grammar",
+          "code": "SB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p4": {
+          "subject": "WE",
+          "code": "SG"
+        },
+        "p5": {
+          "subject": "EVS",
+          "code": "SDS"
+        },
+        "p6": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p7": {
+          "subject": "L.SKILL",
+          "code": "SS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "SB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "SDS"
+        },
+        "p4": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p5": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "BENG Text",
+          "code": "SB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "SDS"
+        },
+        "p4": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p5": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p6": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p7": {
+          "subject": "BENG Grammar",
+          "code": "SB"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "BENG Text",
+          "code": "SB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p3": {
+          "subject": "HW",
+          "code": "PRATIMA MA'AM"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p5": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "BENG Grammar",
+          "code": "SB"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p3": {
+          "subject": "EVS",
+          "code": "SDS"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "RN"
+        }
+      },
+      "note": "'SB' matches homeroom teacher Shitesh Chandra Basak — recommend confirming/merging in Alias Manager."
+    },
+    "V": {
+      "homeroom": "madhurima_goswami",
+      "Mon": {
+        "p1": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p2": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p3": {
+          "subject": "PHE",
+          "code": "T.PAUL"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SB"
+        },
+        "p5": {
+          "subject": "L.SKILL",
+          "code": "MG"
+        },
+        "p6": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p7": {
+          "subject": "GK",
+          "code": "D.DAS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p2": {
+          "subject": "MENTAL MATH",
+          "code": "MK"
+        },
+        "p3": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SB"
+        },
+        "p5": {
+          "subject": "READING",
+          "code": "MG"
+        },
+        "p6": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p7": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "MG"
+        },
+        "p2": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p3": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SB"
+        },
+        "p5": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p2": {
+          "subject": "MENTAL MATH",
+          "code": "MK"
+        },
+        "p3": {
+          "subject": "HW",
+          "code": "SS"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SB"
+        },
+        "p5": {
+          "subject": "COMP",
+          "code": "MK"
+        },
+        "p6": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p7": {
+          "subject": "WE",
+          "code": "SG"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p2": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "DC"
+        },
+        "p5": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "ENG",
+          "code": "MG"
+        },
+        "p2": {
+          "subject": "JUNIOR MATH",
+          "code": "MK"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SB"
+        },
+        "p4": {
+          "subject": "EVS",
+          "code": "DC"
+        }
+      },
+      "note": ""
+    },
+    "VI": {
+      "homeroom": "ds_debojyoti",
+      "Mon": {
+        "p1": {
+          "subject": "ENG Grammar",
+          "code": "DS"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p3": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p5": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p6": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p7": {
+          "subject": "HIST",
+          "code": "DS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "ENG Course Book",
+          "code": "DS"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p3": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p4": {
+          "subject": "P.SCI",
+          "code": "CR"
+        },
+        "p5": {
+          "subject": "COMP",
+          "code": "MK"
+        },
+        "p6": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p7": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "ENG Course Book",
+          "code": "DS"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p3": {
+          "subject": "LSKILL",
+          "code": "PRINCIPAL"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p5": {
+          "subject": "CIVICS",
+          "code": "SDS"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "ENG Grammar",
+          "code": "DS"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p3": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p5": {
+          "subject": "GK",
+          "code": "SG"
+        },
+        "p6": {
+          "subject": "P.SCI",
+          "code": "CR"
+        },
+        "p7": {
+          "subject": "HIST",
+          "code": "DS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "ENG Course Book",
+          "code": "DS"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p3": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p5": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "ENG Work Book",
+          "code": "DS"
+        },
+        "p2": {
+          "subject": "AE",
+          "code": "DK"
+        }
+      },
+      "note": "Homeroom teacher is 'Debojyoti Sadhukhan' per source header, but the subject code 'DS' used across the grid (ENG/HIST) is bucketed as ds_other (unresolved) per the spec's own flagged ambiguity, NOT auto-matched to the homeroom name. Verify and merge manually."
+    },
+    "VII": {
+      "homeroom": "ds_beng",
+      "Mon": {
+        "p1": {
+          "subject": "BENG Sahitya Prosango",
+          "code": "SD"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p3": {
+          "subject": "ENG Grammar",
+          "code": "DS"
+        },
+        "p4": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p5": {
+          "subject": "COMP",
+          "code": "MK"
+        },
+        "p6": {
+          "subject": "GK",
+          "code": "B.SAHA"
+        },
+        "p7": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "BENG",
+          "code": "SD"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p3": {
+          "subject": "ENG Course Book",
+          "code": "DS"
+        },
+        "p4": {
+          "subject": "CIVICS",
+          "code": "SDS"
+        },
+        "p5": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p6": {
+          "subject": "P.SC",
+          "code": "CR"
+        },
+        "p7": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "SD"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p3": {
+          "subject": "ENG Work Book",
+          "code": "DS"
+        },
+        "p4": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p5": {
+          "subject": "L.SKILL",
+          "code": "PRINCIPAL"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "BENG",
+          "code": "SD"
+        },
+        "p2": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p3": {
+          "subject": "ENG Course Book",
+          "code": "DS"
+        },
+        "p4": {
+          "subject": "P.SC",
+          "code": "CR"
+        },
+        "p5": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p6": {
+          "subject": "HIST",
+          "code": "DS"
+        },
+        "p7": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "BENG",
+          "code": "SD"
+        },
+        "p2": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p3": {
+          "subject": "ENG Grammar",
+          "code": "DS"
+        },
+        "p4": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p5": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "BENG",
+          "code": "SD"
+        },
+        "p2": {
+          "subject": "HIST",
+          "code": "DS"
+        }
+      },
+      "note": "Homeroom teacher Sutapa Das teaches 'SD' (Bengali) here — mapped to ds_beng. The separate code 'DS' (English/History in this same class) is bucketed as ds_other per the spec's flagged ambiguity — these are kept as TWO different teacher IDs to avoid false double-booking. Verify in Alias Manager."
+    },
+    "VIII": {
+      "homeroom": "rajib_nandi",
+      "Mon": {
+        "p1": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p2": {
+          "subject": "BENG Sahitya Prosango",
+          "code": "B.SAHA"
+        },
+        "p3": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p4": {
+          "subject": "HIST",
+          "code": "DS"
+        },
+        "p5": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p6": {
+          "subject": "COMP",
+          "code": "RM"
+        },
+        "p7": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p2": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p3": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p5": {
+          "subject": "HIST",
+          "code": "DS"
+        },
+        "p6": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p7": {
+          "subject": "GK",
+          "code": "SG"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "RN"
+        },
+        "p2": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p3": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p4": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p5": {
+          "subject": "AE",
+          "code": "DK"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p2": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p3": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "CIVICS",
+          "code": "SDS"
+        },
+        "p5": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p6": {
+          "subject": "L.SKILL",
+          "code": "MG"
+        },
+        "p7": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p2": {
+          "subject": "BENG",
+          "code": "B.SAHA"
+        },
+        "p3": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "PSC",
+          "code": "AB"
+        },
+        "p5": {
+          "subject": "HINDI",
+          "code": "DD"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "MATH",
+          "code": "RN"
+        },
+        "p2": {
+          "subject": "P.SC",
+          "code": "AB"
+        }
+      },
+      "note": "'HIST/DS' here bucketed as ds_other (unresolved), consistent with other classes."
+    },
+    "IX": {
+      "homeroom": "panchanan_jana",
+      "Mon": {
+        "p1": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "PJ"
+        },
+        "p3": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p5": {
+          "subject": "HIST",
+          "code": "SDS"
+        },
+        "p6": {
+          "subject": "PHY",
+          "code": "SI"
+        },
+        "p7": {
+          "subject": "HINDI (3rd Lang)",
+          "code": "I.GUPTA"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "PJ"
+        },
+        "p3": {
+          "subject": "Visual Arts",
+          "code": "DK"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p5": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p6": {
+          "subject": "ECO",
+          "code": "R.ROY"
+        },
+        "p7": {
+          "subject": "CHEM",
+          "code": "SI"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "CT",
+          "code": "D.DAS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "PJ"
+        },
+        "p3": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p5": {
+          "subject": "HINDI (3rd Lang)",
+          "code": "I.GUPTA"
+        },
+        "p6": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "p7": {
+          "subject": null,
+          "code": null,
+          "blank": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "PJ"
+        },
+        "p3": {
+          "subject": "IT",
+          "code": "RM"
+        },
+        "p4": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p5": {
+          "subject": "BIO",
+          "code": "DC"
+        },
+        "p6": {
+          "subject": "PHY",
+          "code": "SI"
+        },
+        "p7": {
+          "subject": "CIVICS",
+          "code": "SDS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "PJ"
+        },
+        "p3": {
+          "subject": "IDA",
+          "code": "SDS"
+        },
+        "p4": {
+          "subject": "CHEM",
+          "code": "SI"
+        },
+        "p5": {
+          "subject": "IT",
+          "code": "RM"
+        },
+        "p6": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "p7": {
+          "subject": "PERFORMING ARTS",
+          "code": null,
+          "noncoverable": true
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p2": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        }
+      },
+      "note": "'Sanghita Ma'am' kept as a separate identity from Sanchita Goswami (SG) despite similar sound — verify these are not the same person."
+    },
+    "X": {
+      "homeroom": "soumya_ghosh",
+      "Mon": {
+        "p1": {
+          "subject": "MATH",
+          "code": "S.BISWAS"
+        },
+        "p2": {
+          "subject": "CIVICS",
+          "code": "SDS"
+        },
+        "p3": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "BIO",
+          "code": "S.B."
+        },
+        "p5": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p6": {
+          "subject": "HIST",
+          "code": "SDS"
+        },
+        "p7": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Tue": {
+        "p1": {
+          "subject": "MATH",
+          "code": "S.BISWAS"
+        },
+        "p2": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p4": {
+          "subject": "BIO",
+          "code": "S.B."
+        },
+        "p5": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p6": {
+          "subject": "LIB",
+          "code": "SS"
+        },
+        "p7": {
+          "subject": "ECO",
+          "code": "R.ROY"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Wed": {
+        "p1": {
+          "subject": "MATH",
+          "code": "S.BISWAS"
+        },
+        "p2": {
+          "subject": "GEO",
+          "code": "AS"
+        },
+        "p3": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p4": {
+          "subject": "CHEM",
+          "code": "SI"
+        },
+        "p5": {
+          "subject": "PHY",
+          "code": "CR"
+        },
+        "p6": {
+          "subject": "IT",
+          "code": "MK"
+        },
+        "p7": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Thu": {
+        "p1": {
+          "subject": "PHY",
+          "code": "CR"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p4": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p5": {
+          "subject": "CHEM",
+          "code": "SI"
+        },
+        "p6": {
+          "subject": "BIO",
+          "code": "SB"
+        },
+        "p7": {
+          "subject": "ECO",
+          "code": "R.ROY"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Fri": {
+        "p1": {
+          "subject": "CIVICS",
+          "code": "SDS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "BENG",
+          "code": "SANGHITA MA'AM"
+        },
+        "p4": {
+          "subject": "IT",
+          "code": "MK"
+        },
+        "p5": {
+          "subject": "CHEM",
+          "code": "SI"
+        },
+        "p6": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p7": {
+          "subject": "PHE",
+          "code": "BS"
+        },
+        "ctp": {
+          "subject": "CTP",
+          "code": null,
+          "noncoverable": true
+        }
+      },
+      "Sat": {
+        "p1": {
+          "subject": "HIST",
+          "code": "SDS"
+        },
+        "p2": {
+          "subject": "ENG",
+          "code": "SG"
+        },
+        "p3": {
+          "subject": "MATH",
+          "code": "D.DAS"
+        },
+        "p4": {
+          "subject": "PHY",
+          "code": "R.P."
+        }
+      },
+      "note": "Cross-verified against the separate Class-X screenshot grid — matches. 'S.B.' (Biology) kept as alias of 'SB'."
+    }
+  }
+}

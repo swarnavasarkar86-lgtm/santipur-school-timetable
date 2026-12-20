@@ -1,0 +1,25 @@
+{
+  "name": "Santipur Public School — Timetable & Substitution Desk",
+  "short_name": "SPS Timetable",
+  "description": "Offline-first Digital Timetable, Inline Routine Editor, and 2-Click Teacher Substitution Desk for Santipur Public School (CBSE Aff. No. 2430407, Session 2026-27).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
