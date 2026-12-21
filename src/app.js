@@ -4603,6 +4603,8 @@ const SYNC_TIPS = {
   synced: "Live cloud sync is ON — changes sync across all devices automatically.",
   offline: "No internet connection — offline mode is turned off."
 };
+let _offlineOverlayTimer = null;
+const OFFLINE_OVERLAY_GRACE_MS = 5000; // Wait 5 s of confirmed offline before blocking screen
 function updateSyncUI(status){
   const st = SYNC_LABELS[status] ? status : "connecting";
   const btn = $("#syncBtn");
@@ -4623,8 +4625,20 @@ function updateSyncUI(status){
   }
   const ov = $("#offlineOverlay");
   if(ov){
-    const showBlock = (st === "offline");
-    ov.classList.toggle("hidden", !showBlock);
+    if(st === "offline"){
+      if(!_offlineOverlayTimer){
+        _offlineOverlayTimer = setTimeout(()=>{
+          _offlineOverlayTimer = null;
+          if(window.SPSSync && window.SPSSync.getStatus() === "offline"){
+            ov.classList.remove("hidden");
+          }
+        }, OFFLINE_OVERLAY_GRACE_MS);
+      }
+    } else {
+      clearTimeout(_offlineOverlayTimer);
+      _offlineOverlayTimer = null;
+      ov.classList.add("hidden");
+    }
   }
 }
 function updateSyncRulesPreview(){

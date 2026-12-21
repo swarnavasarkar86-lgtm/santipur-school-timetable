@@ -13,7 +13,9 @@
   const DEFAULT_PATH = "santipur_public_school/state_v1";
   const POLL_MS = 2500;
   const PUSH_DEBOUNCE_MS = 120;
-  const REQUEST_TIMEOUT_MS = 9000;
+  const REQUEST_TIMEOUT_MS = 12000;
+  const FAIL_THRESHOLD = 3; // Require 3 consecutive failures before declaring offline
+  const RETRY_DELAY_MS = 2000;
 
   // Live Firebase Realtime Database URL (enforced for online-only sync).
   const FIREBASE_CONFIG = {
@@ -40,6 +42,27 @@
   let _seeded = false;
   let _listenersAttached = false;
   let _initStarted = false;
+  let _failCount = 0;
+  let _retryTimer = null;
+
+  function recordSuccess() {
+    _failCount = 0;
+    clearTimeout(_retryTimer);
+    _retryTimer = null;
+  }
+
+  function recordFailure() {
+    _failCount++;
+    if (_failCount >= FAIL_THRESHOLD) {
+      setStatus("offline");
+    } else {
+      setStatus("connecting");
+      clearTimeout(_retryTimer);
+      _retryTimer = setTimeout(function () {
+        if (isConfigured() && !_polling) poll(false);
+      }, RETRY_DELAY_MS);
+    }
+  }
 
   function normalizeConfig(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -134,7 +157,7 @@
 
   async function flushPush() {
     if (!isConfigured() || !_pendingState || _pushing) return;
-    if (!navigator.onLine) { setStatus("offline"); return; }
+    if (!navigator.onLine) { recordFailure(); return; }
     _pushing = true;
     const state = _pendingState;
     const stamp = _pendingSince;
@@ -146,18 +169,27 @@
         body: JSON.stringify({ clientId: CLIENT_ID, updatedAt: stamp, state: state })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
+      recordSuccess();
       _lastRemoteStamp = stamp;
       _lastRemoteClient = CLIENT_ID;
       if (!_pendingState) _dirty = false;
       setStatus("synced");
     } catch (e) {
-      // Online-only mode: do not queue offline edits silently.
-      _pendingState = null;
-      _dirty = false;
-      setStatus("offline");
+      // Allow brief transient retries before dropping/declaring offline.
+      if (_failCount + 1 < FAIL_THRESHOLD && !_pendingState) {
+        _pendingState = state;
+        _pendingSince = stamp;
+        _dirty = true;
+        recordFailure();
+        schedulePush(RETRY_DELAY_MS);
+      } else {
+        _pendingState = null;
+        _dirty = false;
+        recordFailure();
+      }
     } finally {
       _pushing = false;
-      if (_pendingState && navigator.onLine) schedulePush(60);
+      if (_pendingState && _failCount === 0 && navigator.onLine) schedulePush(60);
     }
   }
 
@@ -210,7 +242,7 @@
 
   async function poll(force) {
     if (!isConfigured() || _polling) return;
-    if (!navigator.onLine) { setStatus("offline"); return; }
+    if (!navigator.onLine) { recordFailure(); return; }
     _polling = true;
     try {
       const res = await request(endpoint(), { method: "GET", headers: { Accept: "application/json" } });
@@ -219,9 +251,10 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         data = await res.json();
       }
+      recordSuccess();
       await handleRemote(data, force);
     } catch (e) {
-      setStatus("offline");
+      recordFailure();
     } finally {
       _polling = false;
     }
@@ -238,6 +271,7 @@
 
   function stopTimers() {
     clearTimeout(_pushTimer); _pushTimer = null;
+    clearTimeout(_retryTimer); _retryTimer = null;
     clearInterval(_pollTimer); _pollTimer = null;
     _polling = false;
   }
@@ -247,12 +281,13 @@
     _listenersAttached = true;
     window.addEventListener("online", function () {
       if (!isConfigured()) return;
+      _failCount = 0;
       setStatus("connecting");
       poll(true);
       if (_dirty) schedulePush(50);
     });
     window.addEventListener("offline", function () {
-      if (isConfigured()) setStatus("offline");
+      if (isConfigured()) recordFailure();
     });
     document.addEventListener("visibilitychange", function () {
       if (!document.hidden && isConfigured() && _initStarted) poll(false);
@@ -262,16 +297,13 @@
   function startSync() {
     stopTimers();
     _seeded = false;
+    _failCount = 0;
     _lastRemoteStamp = 0;
     _lastRemoteClient = "";
     _polling = false;
     if (!isConfigured()) {
       _status = "local";
       emitStatus();
-      return _status;
-    }
-    if (!navigator.onLine) {
-      setStatus("offline");
       return _status;
     }
     setStatus("connecting");
@@ -320,6 +352,9 @@
   }
 
   function retry() {
+    _failCount = 0;
+    clearTimeout(_retryTimer);
+    _retryTimer = null;
     setStatus("connecting");
     return syncNow();
   }
