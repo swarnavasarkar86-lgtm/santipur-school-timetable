@@ -182,7 +182,7 @@ const RAW = {
     "B.SARDAR": "b_sardar",
     "DK": "dk",
     "SS": "ss",
-    "DD": "d_das",
+    "DD": "debjani_dewanjee",
     "D.DAS": "d_das",
     "RM": "rm",
     "R.M.": "rm",
@@ -207,7 +207,9 @@ const RAW = {
     "S.BISWAS": "s_biswas",
     "R.P.": "rp",
     "SD": "ds_beng",
-    "DS": "ds_debojyoti"
+    "DS": "ds_debojyoti",
+    "DD.H": "debjani_dewanjee",
+    "D.DEWANJEE": "debjani_dewanjee"
   },
   "teachers": {
     "soudio_indra": {
@@ -220,7 +222,7 @@ const RAW = {
       "name": "Mousumi Paul"
     },
     "aindrila_basu": {
-      "name": "Aindrila Basu"
+      "name": "Ayendrila Basu"
     },
     "modhusudan_karmakar": {
       "name": "Modhusudan Karmakar"
@@ -250,7 +252,7 @@ const RAW = {
       "name": "Arup Sarkar"
     },
     "dc": {
-      "name": "DC (likely Dipannita Chakraborty)"
+      "name": "Dipannita Chakrabarty"
     },
     "sb": {
       "name": "Sitesh Basak"
@@ -259,7 +261,7 @@ const RAW = {
       "name": "Sadhin Sil"
     },
     "c_roy": {
-      "name": "C. Roy"
+      "name": "Chiranjit Roy"
     },
     "madhurima_goswami": {
       "name": "Madhurima Math Goswami"
@@ -271,10 +273,10 @@ const RAW = {
       "name": "AM"
     },
     "t_paul": {
-      "name": "T. Paul"
+      "name": "Tania Paul"
     },
     "b_saha": {
-      "name": "B. Saha"
+      "name": "Bishwanath Saha"
     },
     "r_roy": {
       "name": "R. Roy"
@@ -302,6 +304,9 @@ const RAW = {
     },
     "soumya_ghosh": {
       "name": "Soumya Ghosh"
+    },
+    "debjani_dewanjee": {
+      "name": "Debjani Dewanjee"
     }
   },
   "classMeta": [
@@ -1044,7 +1049,7 @@ const RAW = {
         },
         "p6": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p7": {
           "subject": "EVS",
@@ -1352,7 +1357,7 @@ const RAW = {
         },
         "p6": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p7": {
           "subject": "COMP",
@@ -1485,7 +1490,7 @@ const RAW = {
         },
         "p7": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "ctp": {
           "subject": "CTP",
@@ -1620,7 +1625,7 @@ const RAW = {
           "code": "SB"
         }
       },
-      "note": "'DC' matches homeroom teacher Dipannita Chakraborty — recommend confirming/merging in Alias Manager."
+      "note": "'DC' confirmed as Dipannita Chakrabarty."
     },
     "IV-Samya": {
       "homeroom": "sb",
@@ -1785,7 +1790,7 @@ const RAW = {
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": null,
@@ -1914,7 +1919,7 @@ const RAW = {
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": null,
@@ -2045,7 +2050,7 @@ const RAW = {
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": "PHE",
@@ -2084,7 +2089,7 @@ const RAW = {
         },
         "p6": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p7": {
           "subject": "BENG",
@@ -2246,7 +2251,7 @@ const RAW = {
         },
         "p7": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "ctp": {
           "subject": "CTP",
@@ -2376,7 +2381,7 @@ const RAW = {
         },
         "p4": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p5": {
           "subject": "MATH",
@@ -2546,7 +2551,7 @@ const RAW = {
         },
         "p7": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "ctp": {
           "subject": "CTP",
@@ -2573,7 +2578,7 @@ const RAW = {
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": null,
@@ -3004,6 +3009,12 @@ const UPDATED_NAMES = {
   sds: "Sadhin Sil",
   b_sardar: "Bishwanath Sardar",
   d_das: "Dipa Das",
+  debjani_dewanjee: "Debjani Dewanjee",
+  aindrila_basu: "Ayendrila Basu",
+  t_paul: "Tania Paul",
+  b_saha: "Bishwanath Saha",
+  dc: "Dipannita Chakrabarty",
+  c_roy: "Chiranjit Roy",
   ds_debojyoti: "Debojyoti Sadhukhan",
   ds_other: "Debojyoti Sadhukhan",
   dk: "Dipmita Karmakar",
@@ -3073,8 +3084,15 @@ function freshState(){
 }
 
 function migrateTeacherIdentities(){
-  // Apply updated names & strip all salutations even on existing localStorage states
-  STATE.aliases = Object.assign({}, STATE.aliases || {}, { DS: "ds_debojyoti" });
+  // Apply updated names & strip all salutations even on existing localStorage/cloud states
+  STATE.aliases = Object.assign({}, STATE.aliases || {}, {
+    DS: "ds_debojyoti",
+    SD: "ds_beng",
+    DD: "debjani_dewanjee",
+    "DD.H": "debjani_dewanjee",
+    "D.DEWANJEE": "debjani_dewanjee",
+    "D.DAS": "d_das"
+  });
   Object.keys(RAW.aliases).forEach(k=>{
     if(!STATE.aliases[k]) STATE.aliases[k] = RAW.aliases[k];
   });
@@ -3093,6 +3111,35 @@ function migrateTeacherIdentities(){
     if(STATE.teachers[tid].flag) delete STATE.teachers[tid].flag;
   });
 
+  // Disambiguate any saved bare "DD" (or mistakenly merged d_das Hindi) slots by subject
+  if(STATE.routines && typeof STATE.routines === "object"){
+    Object.keys(STATE.routines).forEach(cls=>{
+      const daysObj = STATE.routines[cls];
+      if(!daysObj || typeof daysObj !== "object") return;
+      Object.keys(daysObj).forEach(dayKey=>{
+        const slots = daysObj[dayKey];
+        if(!slots || typeof slots !== "object") return;
+        Object.keys(slots).forEach(pKey=>{
+          const cell = slots[pKey];
+          if(!cell || typeof cell !== "object") return;
+          const codeU = String(cell.code || "").trim().toUpperCase();
+          const subjU = String(cell.subject || "").trim().toUpperCase();
+          const isDDLike = codeU === "DD" || codeU === "DD.H" || codeU === "D.DEWANJEE" || codeU === "D.DAS" ||
+            cell.teacherId === "d_das" || cell.teacherId === "debjani_dewanjee";
+          if(isDDLike){
+            if(subjU.includes("HINDI")){
+              cell.code = "DD.H";
+              if(cell.teacherId === "d_das" || !cell.teacherId) cell.teacherId = "debjani_dewanjee";
+            } else if(subjU.includes("MATH") && codeU === "DD"){
+              cell.code = "D.DAS";
+              if(cell.teacherId === "debjani_dewanjee" || !cell.teacherId) cell.teacherId = "d_das";
+            }
+          }
+        });
+      });
+    });
+  }
+
   // Redirect any legacy ds_other absences/overrides cleanly to ds_debojyoti
   RAW.days.forEach(d=>{
     if(Array.isArray(STATE.absences[d])){
@@ -3106,7 +3153,15 @@ function migrateTeacherIdentities(){
     }
     if(STATE.overrides[d]){
       Object.keys(STATE.overrides[d]).forEach(k=>{
-        if(STATE.overrides[d][k].teacherId === "ds_other") STATE.overrides[d][k].teacherId = "ds_debojyoti";
+        const ov = STATE.overrides[d][k];
+        if(!ov || typeof ov !== "object") return;
+        if(ov.teacherId === "ds_other") ov.teacherId = "ds_debojyoti";
+        const ovSubj = String(ov.subject || "").trim().toUpperCase();
+        if(ovSubj.includes("HINDI") && ov.teacherId === "d_das"){
+          ov.teacherId = "debjani_dewanjee";
+        } else if(ovSubj.includes("MATH") && ov.teacherId === "debjani_dewanjee"){
+          ov.teacherId = "d_das";
+        }
       });
     }
   });

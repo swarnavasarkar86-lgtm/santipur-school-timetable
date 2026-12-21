@@ -168,7 +168,7 @@
     "B.SARDAR": "b_sardar",
     "DK": "dk",
     "SS": "ss",
-    "DD": "d_das",
+    "DD": "debjani_dewanjee",
     "D.DAS": "d_das",
     "RM": "rm",
     "R.M.": "rm",
@@ -193,7 +193,9 @@
     "S.BISWAS": "s_biswas",
     "R.P.": "rp",
     "SD": "ds_beng",
-    "DS": "ds_debojyoti"
+    "DS": "ds_debojyoti",
+    "DD.H": "debjani_dewanjee",
+    "D.DEWANJEE": "debjani_dewanjee"
   },
   "teachers": {
     "soudio_indra": {
@@ -206,7 +208,7 @@
       "name": "Mousumi Paul"
     },
     "aindrila_basu": {
-      "name": "Aindrila Basu"
+      "name": "Ayendrila Basu"
     },
     "modhusudan_karmakar": {
       "name": "Modhusudan Karmakar"
@@ -236,7 +238,7 @@
       "name": "Arup Sarkar"
     },
     "dc": {
-      "name": "DC (likely Dipannita Chakraborty)"
+      "name": "Dipannita Chakrabarty"
     },
     "sb": {
       "name": "Sitesh Basak"
@@ -245,7 +247,7 @@
       "name": "Sadhin Sil"
     },
     "c_roy": {
-      "name": "C. Roy"
+      "name": "Chiranjit Roy"
     },
     "madhurima_goswami": {
       "name": "Madhurima Math Goswami"
@@ -257,10 +259,10 @@
       "name": "AM"
     },
     "t_paul": {
-      "name": "T. Paul"
+      "name": "Tania Paul"
     },
     "b_saha": {
-      "name": "B. Saha"
+      "name": "Bishwanath Saha"
     },
     "r_roy": {
       "name": "R. Roy"
@@ -288,6 +290,9 @@
     },
     "soumya_ghosh": {
       "name": "Soumya Ghosh"
+    },
+    "debjani_dewanjee": {
+      "name": "Debjani Dewanjee"
     }
   },
   "classMeta": [
@@ -1030,7 +1035,7 @@
         },
         "p6": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p7": {
           "subject": "EVS",
@@ -1338,7 +1343,7 @@
         },
         "p6": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p7": {
           "subject": "COMP",
@@ -1471,7 +1476,7 @@
         },
         "p7": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "ctp": {
           "subject": "CTP",
@@ -1606,7 +1611,7 @@
           "code": "SB"
         }
       },
-      "note": "'DC' matches homeroom teacher Dipannita Chakraborty — recommend confirming/merging in Alias Manager."
+      "note": "'DC' confirmed as Dipannita Chakrabarty."
     },
     "IV-Samya": {
       "homeroom": "sb",
@@ -1771,7 +1776,7 @@
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": null,
@@ -1900,7 +1905,7 @@
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": null,
@@ -2031,7 +2036,7 @@
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": "PHE",
@@ -2070,7 +2075,7 @@
         },
         "p6": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p7": {
           "subject": "BENG",
@@ -2232,7 +2237,7 @@
         },
         "p7": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "ctp": {
           "subject": "CTP",
@@ -2362,7 +2367,7 @@
         },
         "p4": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p5": {
           "subject": "MATH",
@@ -2532,7 +2537,7 @@
         },
         "p7": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "ctp": {
           "subject": "CTP",
@@ -2559,7 +2564,7 @@
         },
         "p5": {
           "subject": "HINDI",
-          "code": "DD"
+          "code": "DD.H"
         },
         "p6": {
           "subject": null,
