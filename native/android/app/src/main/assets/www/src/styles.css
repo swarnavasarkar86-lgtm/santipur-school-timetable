@@ -704,43 +704,28 @@ button { cursor: pointer; }
   color: var(--ink-faint);
   font-variant-numeric: tabular-nums;
 }
-/* Catchy Saturday Short-Day Time Badges */
-.sat-day-chip {
-  display: inline-block;
-  margin-top: 3px;
-  padding: 2px 7px;
-  border-radius: var(--radius-pill);
-  background: rgba(234, 46, 0, 0.14);
-  border: 1px solid rgba(234, 46, 0, 0.34);
-  color: #b82400;
-  font-size: 8.5px;
-  font-weight: 800;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
+/* Catchy Saturday Period Time Badges (neutral high-contrast ink, no red) */
 .c-time-tag.sat-badge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   margin-top: 3px;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: var(--radius-pill);
-  background: rgba(234, 46, 0, 0.14);
-  border: 1px solid rgba(234, 46, 0, 0.34);
-  color: #b82400;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(16, 40, 55, 0.24);
+  color: #102837;
   font-size: 9.8px;
   font-weight: 800;
-  letter-spacing: 0.01em;
+  letter-spacing: 0.015em;
   white-space: nowrap;
-  box-shadow: 0 1px 2px rgba(234, 46, 0, 0.10);
+  box-shadow: 0 1px 3px rgba(16, 40, 55, 0.12);
 }
-[data-theme="palette2"] .sat-day-chip,
 [data-theme="palette2"] .c-time-tag.sat-badge {
-  background: rgba(151, 135, 244, 0.24);
-  border-color: rgba(151, 135, 244, 0.52);
+  background: rgba(255, 255, 255, 0.82);
+  border-color: rgba(45, 39, 75, 0.26);
   color: #2D274B;
-  box-shadow: 0 1px 2px rgba(45, 39, 75, 0.12);
+  box-shadow: 0 1px 3px rgba(45, 39, 75, 0.14);
 }
 .rg-cell.is-sat-cell .c-time-tag.sat-badge {
   max-width: 100%;

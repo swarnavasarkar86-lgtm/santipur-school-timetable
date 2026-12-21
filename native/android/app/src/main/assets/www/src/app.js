@@ -3879,7 +3879,7 @@ function renderDaysPeriodsGrid(){
     const satPeriods = isSat ? RAW.saturdayPeriods : null;
     grid.appendChild(el("div", { class: "rg-day" + (isSat ? " is-sat" : "") + (isTodayRow ? " is-today" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
       el("span", { text: DAY_FULL[d].toUpperCase() }),
-      isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : (isSat ? el("span", { class: "sat-day-chip", text: "Short Day" }) : null)
+      isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : null
     ]));
 
     cols.forEach((c, cIdx)=>{

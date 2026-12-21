@@ -155,6 +155,55 @@
     _pushTimer = setTimeout(function () { flushPush(); }, typeof delay === "number" ? delay : PUSH_DEBOUNCE_MS);
   }
 
+  function encodeKey(k) {
+    return String(k)
+      .replace(/\./g, "__DOT__")
+      .replace(/\$/g, "__DOL__")
+      .replace(/#/g, "__HSH__")
+      .replace(/\[/g, "__LBR__")
+      .replace(/\]/g, "__RBR__")
+      .replace(/\//g, "__SLS__");
+  }
+
+  function decodeKey(k) {
+    return String(k)
+      .replace(/__DOT__/g, ".")
+      .replace(/__DOL__/g, "$")
+      .replace(/__HSH__/g, "#")
+      .replace(/__LBR__/g, "[")
+      .replace(/__RBR__/g, "]")
+      .replace(/__SLS__/g, "/");
+  }
+
+  // Firebase Realtime Database forbids . $ # [ ] / in object keys (e.g. aliases "S.I.", "DD.H").
+  function encodeKeys(val) {
+    if (Array.isArray(val)) return val.map(encodeKeys);
+    if (val && typeof val === "object") {
+      const out = {};
+      const keys = Object.keys(val);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        out[encodeKey(k)] = encodeKeys(val[k]);
+      }
+      return out;
+    }
+    return val;
+  }
+
+  function decodeKeys(val) {
+    if (Array.isArray(val)) return val.map(decodeKeys);
+    if (val && typeof val === "object") {
+      const out = {};
+      const keys = Object.keys(val);
+      for (let i = 0; i < keys.length; i++) {
+        const k = keys[i];
+        out[decodeKey(k)] = decodeKeys(val[k]);
+      }
+      return out;
+    }
+    return val;
+  }
+
   async function flushPush() {
     if (!isConfigured() || !_pendingState || _pushing) return;
     if (!navigator.onLine) { recordFailure(); return; }
@@ -166,7 +215,7 @@
       const res = await request(endpoint(), {
         method: "PUT",
         headers: { "Content-Type": "application/json", "Accept": "application/json" },
-        body: JSON.stringify({ clientId: CLIENT_ID, updatedAt: stamp, state: state })
+        body: JSON.stringify({ clientId: CLIENT_ID, updatedAt: stamp, state: encodeKeys(state) })
       });
       if (!res.ok) throw new Error("HTTP " + res.status);
       recordSuccess();
@@ -211,7 +260,7 @@
           _lastRemoteStamp = remoteStamp;
           _lastRemoteClient = remoteClient;
           if (typeof _onRemoteState === "function") {
-            try { _onRemoteState(data.state, remoteStamp || null); } catch (e) {}
+            try { _onRemoteState(decodeKeys(data.state), remoteStamp || null); } catch (e) {}
           }
         }
       } else {

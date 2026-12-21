@@ -4,7 +4,7 @@
    caches and unregisters itself so browsers always load live data.
    ===================================================================== */
 
-const CACHE_NAME = "sps-timetable-v12";
+const CACHE_NAME = "sps-timetable-v13";
 
 self.addEventListener("install", () => {
   self.skipWaiting();
