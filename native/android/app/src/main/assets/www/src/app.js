@@ -3371,9 +3371,12 @@ function lockAdmin(){
 }
 
 let _applyingRemote = false;
+let _bootSyncReady = false;
 function saveState(){
   // Online-only mode: push changes directly to Firebase Cloud Sync (no offline localStorage cache).
-  if(!_applyingRemote && window.SPSSync && typeof window.SPSSync.pushState === "function"){
+  // Wait for initial cloud pull to finish before pushing so fresh tabs never overwrite live data.
+  if(!_bootSyncReady || _applyingRemote) return;
+  if(window.SPSSync && typeof window.SPSSync.pushState === "function"){
     window.SPSSync.pushState(STATE);
   }
 }
@@ -3791,7 +3794,6 @@ function renderAll(){
   if(showGrid) renderDaysPeriodsGrid();
   if(UI.activeTab === "absent") renderAbsentDesk();
   if(UI.activeTab === "teachers") renderTeachersView();
-  saveState();
 }
 
 /* ---------------- Horizontal DAYS × PERIODS Register ---------------- */
@@ -3858,11 +3860,16 @@ function renderDaysPeriodsGrid(){
     ]));
   });
 
-  // Vertical frosted BREAK / RECESS divider (column 7, between 3rd and 4th period)
-  grid.appendChild(el("div", { class: "rg-break", title: "Recess Break: 11:00–11:30 AM (Mon–Fri)" }, [
+  // Vertical frosted BREAK / RECESS divider (Mon–Fri ONLY; no recess on Saturday)
+  grid.appendChild(el("div", { class: "rg-break", title: "Recess Break: 11:00–11:30 AM (Mon–Fri only)" }, [
     el("span", { class: "rg-break-text", text: "BREAK / RECESS" }),
     el("span", { class: "rg-break-time", text: "11:00–11:30" })
   ]));
+  grid.appendChild(el("div", {
+    class: "rg-break-sat",
+    style: "grid-column:7;grid-row:7;",
+    title: "No Recess on Saturday (Short Day)"
+  }, [el("span", { class: "rg-break-sat-txt", text: "NO RECESS" })]));
 
   // Rows: MONDAY..SATURDAY
   RAW.days.forEach((d, rIdx)=>{
@@ -3870,9 +3877,9 @@ function renderDaysPeriodsGrid(){
     const isSat = d === "Sat";
     const isTodayRow = !live.isSunday && d === live.dayKey;
     const satPeriods = isSat ? RAW.saturdayPeriods : null;
-    grid.appendChild(el("div", { class: "rg-day" + (isTodayRow ? " is-today" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
+    grid.appendChild(el("div", { class: "rg-day" + (isSat ? " is-sat" : "") + (isTodayRow ? " is-today" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
       el("span", { text: DAY_FULL[d].toUpperCase() }),
-      isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : (isSat ? el("span", { class: "rg-day-sub", text: "Short Day" }) : null)
+      isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : (isSat ? el("span", { class: "sat-day-chip", text: "Short Day" }) : null)
     ]));
 
     cols.forEach((c, cIdx)=>{
@@ -3885,9 +3892,9 @@ function renderDaysPeriodsGrid(){
       // Assembly cell
       if(c.id === "assembly"){
         const asmTime = isSat ? "10:45–10:55" : "8:40–8:50";
-        grid.appendChild(el("div", { class: "rg-cell muted" + nowCls, style: posStyle }, [
+        grid.appendChild(el("div", { class: "rg-cell muted" + (isSat ? " is-sat-cell" : "") + nowCls, style: posStyle }, [
           nowBadge,
-          el("span", { class: "c-time-tag", text: asmTime })
+          el("span", { class: "c-time-tag" + (isSat ? " sat-badge" : ""), text: asmTime })
         ]));
         return;
       }
@@ -3895,11 +3902,11 @@ function renderDaysPeriodsGrid(){
       // Zero period cell (before 1st period): Meditation Everyone
       if(c.id === "zero"){
         const zeroTime = isSat ? "10:55–11:00" : null;
-        grid.appendChild(el("div", { class: "rg-cell muted" + nowCls, style: posStyle }, [
+        grid.appendChild(el("div", { class: "rg-cell muted" + (isSat ? " is-sat-cell" : "") + nowCls, style: posStyle }, [
           nowBadge,
           el("div", { class: "c-subj", style: "font-size:10.5px;", text: "Meditation" }),
           el("div", { class: "c-teacher", style: "font-size:9.8px;", text: "Everyone" }),
-          zeroTime ? el("span", { class: "c-time-tag", text: zeroTime }) : null
+          zeroTime ? el("span", { class: "c-time-tag sat-badge", text: zeroTime }) : null
         ]));
         return;
       }
@@ -3922,17 +3929,17 @@ function renderDaysPeriodsGrid(){
 
       const cell = resolveCell(ck, d, c.id);
       const satP = isSat ? satPeriods.find(x=>x.id===c.id) : null;
-      const satTimeHint = satP ? to12(satP.start) : null;
+      const satTimeHint = satP ? `${to12(satP.start)}–${to12(satP.end)}` : null;
 
       // Blank slot
       if(!cell){
         const box = el("div", {
-          class: "rg-cell" + (c.pm ? " pm" : "") + " muted" + (UI.editMode ? " edit-ready" : ""),
+          class: "rg-cell" + (c.pm ? " pm" : "") + " muted" + (isSat ? " is-sat-cell" : "") + (UI.editMode ? " edit-ready" : ""),
           style: posStyle,
           title: UI.editMode ? "Click to add a class" : "No class scheduled"
         }, [
           el("span", { text: UI.editMode ? "+ Add" : "—" }),
-          satTimeHint ? el("span", { class: "c-time-tag", text: satTimeHint }) : null
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
         ]);
         if(UI.editMode){
           box.addEventListener("click", ev => openEditCellPopover(ev.currentTarget, ck, d, c.id, null));
@@ -3948,7 +3955,7 @@ function renderDaysPeriodsGrid(){
           style: posStyle
         }, [
           el("div", { class: "c-subj", text: cell.subject }),
-          satTimeHint ? el("span", { class: "c-time-tag", text: satTimeHint }) : null
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
         ]);
         if(UI.editMode){
           box.addEventListener("click", ev => openEditCellPopover(ev.currentTarget, ck, d, c.id, cell));
@@ -4001,13 +4008,13 @@ function renderDaysPeriodsGrid(){
         grid.appendChild(box);
       } else {
         const box = el("div", {
-          class: "rg-cell" + (c.pm ? " pm" : "") + (UI.editMode ? " edit-ready" : "") + nowCls,
+          class: "rg-cell" + (c.pm ? " pm" : "") + (isSat ? " is-sat-cell" : "") + (UI.editMode ? " edit-ready" : "") + nowCls,
           style: posStyle
         }, [
           nowBadge,
           el("div", { class: "c-subj", text: cell.subject }),
           el("div", { class: "c-teacher", text: teacherName(cell.teacherId) }),
-          satTimeHint ? el("span", { class: "c-time-tag", text: satTimeHint }) : null
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
         ]);
         if(UI.editMode){
           box.addEventListener("click", ev => openEditCellPopover(ev.currentTarget, ck, d, c.id, cell));
@@ -4243,10 +4250,15 @@ function renderTeachersView(){
       el("span", { class: "rg-head-time", text: c.time })
     ]));
   });
-  grid.appendChild(el("div", { class: "rg-break", title: "Recess Break: 11:00–11:30 AM (Mon–Fri)" }, [
+  grid.appendChild(el("div", { class: "rg-break", title: "Recess Break: 11:00–11:30 AM (Mon–Fri only)" }, [
     el("span", { class: "rg-break-text", text: "BREAK / RECESS" }),
     el("span", { class: "rg-break-time", text: "11:00–11:30" })
   ]));
+  grid.appendChild(el("div", {
+    class: "rg-break-sat",
+    style: "grid-column:7;grid-row:7;",
+    title: "No Recess on Saturday (Short Day)"
+  }, [el("span", { class: "rg-break-sat-txt", text: "NO RECESS" })]));
 
   RAW.days.forEach((d, rIdx)=>{
     const rowPos = rIdx + 2;
@@ -4538,7 +4550,9 @@ function buildPrintSheet(){
     cols.forEach(c=>{
       if(c.id === "__break__"){
         if(rIdx === 0){
-          tr.appendChild(el("td", { class: "ps-break", rowspan: "6", text: "BREAK / RECESS" }));
+          tr.appendChild(el("td", { class: "ps-break", rowspan: "5", text: "BREAK / RECESS" }));
+        } else if(isSat){
+          tr.appendChild(el("td", { style: "font-size:8px;color:#666;font-weight:700;", text: "—" }));
         }
         return;
       }
@@ -4879,7 +4893,10 @@ function init(){
       showToast("Timetable synced from another device");
     }, {
       getState: ()=>STATE,
-      onStatus: (status)=> updateSyncUI(status)
+      onStatus: (status)=>{
+        if(status === "synced") _bootSyncReady = true;
+        updateSyncUI(status);
+      }
     });
   }
 }

@@ -13,9 +13,9 @@
   const DEFAULT_PATH = "santipur_public_school/state_v1";
   const POLL_MS = 2500;
   const PUSH_DEBOUNCE_MS = 120;
-  const REQUEST_TIMEOUT_MS = 12000;
+  const REQUEST_TIMEOUT_MS = 6000;
   const FAIL_THRESHOLD = 3; // Require 3 consecutive failures before declaring offline
-  const RETRY_DELAY_MS = 2000;
+  const RETRY_DELAY_MS = 1800;
 
   // Live Firebase Realtime Database URL (enforced for online-only sync).
   const FIREBASE_CONFIG = {
@@ -245,7 +245,7 @@
     if (!navigator.onLine) { recordFailure(); return; }
     _polling = true;
     try {
-      const res = await request(endpoint(), { method: "GET", headers: { Accept: "application/json" } });
+      const res = await request(endpoint(), { method: "GET" });
       let data = null;
       if (res.status !== 404) {
         if (!res.ok) throw new Error("HTTP " + res.status);

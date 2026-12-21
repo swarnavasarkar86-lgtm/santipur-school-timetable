@@ -59,6 +59,20 @@
     return { epoch, source: "header" };
   }
 
+  async function tryCloudflareTrace() {
+    const res = await fetchWithTimeout(
+      "https://www.cloudflare.com/cdn-cgi/trace?_t=" + Date.now(),
+      { method: "GET", cache: "no-store" }
+    );
+    if (!res || !res.ok) return null;
+    const txt = await res.text();
+    const m = txt.match(/(?:^|\n)ts=([0-9.]+)/);
+    if (!m) return null;
+    const sec = parseFloat(m[1]);
+    if (!isFinite(sec) || sec <= 0) return null;
+    return { epoch: Math.round(sec * 1000), source: "cloudflare" };
+  }
+
   async function tryTimeApiIo() {
     const res = await fetchWithTimeout(
       "https://timeapi.io/api/time/current/zone?timeZone=Asia%2FKolkata&_t=" + Date.now(),
@@ -96,7 +110,7 @@
     if (_syncPromise) return _syncPromise;
     _syncPromise = (async () => {
       // Only overwrite offset if Firebase server offset hasn't already locked it
-      const strategies = [trySameOriginHeader, tryTimeApiIo, tryWorldTimeApi];
+      const strategies = [trySameOriginHeader, tryCloudflareTrace, tryTimeApiIo, tryWorldTimeApi];
       for (const fn of strategies) {
         try {
           const hit = await fn();
