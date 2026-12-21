@@ -1573,7 +1573,8 @@ button { cursor: pointer; }
   #lockBtn { order: 4; }
   #resetBtn { order: 5; }
   #printBtn { order: 6; }
-  #fullscreenBtn { order: 7; grid-column: 1 / -1; }
+  #syncBtn { order: 7; }
+  #fullscreenBtn { order: 8; }
   .edit-switch-btn,
   .top-btn {
     justify-content: center;
@@ -1814,6 +1815,79 @@ button { cursor: pointer; }
   .bottom-bar { min-height: 46px; }
   .dock-btn { padding: 4px 15px; font-size: 10.5px; }
   .dock-btn svg { width: 15px; height: 15px; }
+}
+
+/* =====================================================================
+   CLOUD SYNC STATUS CHIP & SETTINGS MODAL
+   ===================================================================== */
+.sync-btn { gap: 6px; }
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex: 0 0 8px;
+  background: #8a9aa8;
+  box-shadow: 0 0 0 2px rgba(138, 154, 168, 0.2);
+}
+.sync-btn.connecting .sync-dot {
+  background: #d97706;
+  box-shadow: 0 0 0 2px rgba(217, 119, 6, 0.22);
+  animation: syncPulse 1s ease-in-out infinite;
+}
+.sync-btn.synced .sync-dot {
+  background: #178a5b;
+  box-shadow: 0 0 0 2px rgba(23, 138, 91, 0.24);
+}
+.sync-btn.offline .sync-dot {
+  background: #c2410c;
+  box-shadow: 0 0 0 2px rgba(194, 65, 12, 0.22);
+}
+.sync-btn.synced { border-color: rgba(23, 102, 68, 0.35); color: var(--present-ink); }
+.sync-btn.offline { border-color: rgba(194, 65, 12, 0.4); color: #9a3412; }
+@keyframes syncPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+.sync-card {
+  width: min(510px, 100%);
+  max-height: 92vh;
+  overflow-y: auto;
+}
+.sync-card .field-label {
+  margin-top: 10px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+.sync-card .field-input {
+  width: 100%;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+.sync-help {
+  margin: 10px 0 0;
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+.sync-rules {
+  margin: 6px 0 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--divider);
+  background: rgba(16, 40, 55, 0.06);
+  color: var(--ink);
+  font-family: ui-monospace, Consolas, "Courier New", monospace;
+  font-size: 10.5px;
+  line-height: 1.45;
+  white-space: pre;
+  overflow-x: auto;
+}
+.sync-actions { align-items: center; margin-top: 14px; }
+.sync-actions-right {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
 }
 
 /* Print still expands cleanly */

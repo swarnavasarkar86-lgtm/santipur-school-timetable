@@ -4557,6 +4557,65 @@ function buildPrintSheet(){
   ]));
 }
 
+/* ---------------- CLOUD SYNC UI ---------------- */
+const SYNC_LABELS = { local: "Local Only", connecting: "Connecting…", synced: "Synced", offline: "Offline" };
+const SYNC_TIPS = {
+  local: "Local only — data is saved on this device. Click to set up cloud sync.",
+  connecting: "Connecting to cloud sync…",
+  synced: "Cloud sync is ON — changes sync across devices automatically.",
+  offline: "Offline — changes are saved here and will sync when internet returns."
+};
+function updateSyncUI(status){
+  const st = SYNC_LABELS[status] ? status : "local";
+  const btn = $("#syncBtn");
+  if(btn){
+    btn.classList.remove("local", "connecting", "synced", "offline");
+    btn.classList.add(st);
+    btn.title = SYNC_TIPS[st];
+    btn.setAttribute("aria-label", "Cloud sync: " + SYNC_LABELS[st] + ". Click to configure.");
+  }
+  const lbl = $("#syncBtnLabel");
+  if(lbl) lbl.textContent = SYNC_LABELS[st];
+  const ms = $("#syncModalStatus");
+  if(ms){
+    if(st === "synced") ms.textContent = "Connected — this device is syncing with all devices that use this database.";
+    else if(st === "connecting") ms.textContent = "Connecting to the cloud database…";
+    else if(st === "offline") ms.textContent = "Offline — edits are saved here and will sync when internet returns.";
+    else ms.textContent = "Local only — data is saved on this device. Add a database URL to sync across devices.";
+  }
+}
+function updateSyncRulesPreview(){
+  const p = $("#syncPathInput"), pre = $("#syncRules");
+  if(!p || !pre) return;
+  const first = String(p.value || "santipur_public_school").trim().replace(/^\/+/, "").split("/")[0] || "santipur_public_school";
+  const safe = first.replace(/[^A-Za-z0-9_-]/g, "_");
+  pre.textContent = '{\n  "rules": {\n    "' + safe + '": {\n      ".read": true,\n      ".write": true\n    }\n  }\n}';
+}
+function showSyncError(msg){
+  const err = $("#syncError");
+  if(!err) return;
+  err.textContent = msg;
+  err.classList.remove("hidden");
+}
+function openSyncModal(){
+  const m = $("#syncModal");
+  if(!m) return;
+  const cfg = (window.SPSSync && window.SPSSync.getConfig) ? window.SPSSync.getConfig() : { databaseURL: "", path: "santipur_public_school/state_v1", configured: false };
+  const url = $("#syncUrlInput"), path = $("#syncPathInput"), err = $("#syncError"), dis = $("#syncDisconnectBtn");
+  if(url) url.value = cfg.databaseURL || "";
+  if(path) path.value = cfg.path || "santipur_public_school/state_v1";
+  if(err) err.classList.add("hidden");
+  if(dis) dis.classList.toggle("hidden", !cfg.configured);
+  updateSyncRulesPreview();
+  updateSyncUI(window.SPSSync ? window.SPSSync.getStatus() : "local");
+  m.classList.remove("hidden");
+  setTimeout(()=>{ if(url) url.focus(); }, 20);
+}
+function closeSyncModal(){
+  const m = $("#syncModal");
+  if(m) m.classList.add("hidden");
+}
+
 /* ---------------- WIRING ---------------- */
 function wire(){
   $("#schoolName").addEventListener("input", e=>{ STATE.school.name = e.target.value; saveState(); });
@@ -4709,6 +4768,42 @@ function wire(){
   const authModal = $("#authModal");
   if(authModal) authModal.addEventListener("click", e=>{ if(e.target === authModal) closeAuthModal(); });
 
+  const syncBtn = $("#syncBtn");
+  if(syncBtn) syncBtn.addEventListener("click", ()=>{
+    if(!window.SPSSync){ showToast("Cloud sync script not loaded"); return; }
+    requireAdmin(openSyncModal, "Cloud Sync Settings");
+  });
+  const syncForm = $("#syncForm");
+  if(syncForm) syncForm.addEventListener("submit", e=>{
+    e.preventDefault();
+    const urlEl = $("#syncUrlInput"), pathEl = $("#syncPathInput");
+    const rawUrl = urlEl ? urlEl.value.trim() : "";
+    const rawPath = pathEl ? pathEl.value.trim() : "";
+    if(!rawUrl){ showSyncError("Enter your Firebase Realtime Database URL."); return; }
+    if(!window.SPSSync || !window.SPSSync.validateConfig({ databaseURL: rawUrl, path: rawPath })){
+      showSyncError("Enter a valid https:// database URL from Firebase (for example https://your-project-default-rtdb.firebaseio.com) and a simple sync key.");
+      return;
+    }
+    const ok = window.SPSSync.configure({ databaseURL: rawUrl, path: rawPath });
+    if(!ok){ showSyncError("Could not save sync settings. Check the URL and sync key."); return; }
+    closeSyncModal();
+    updateSyncUI(window.SPSSync.getStatus());
+    showToast("Cloud sync ON — syncing with other devices");
+  });
+  const syncCancel = $("#syncCancelBtn");
+  if(syncCancel) syncCancel.addEventListener("click", closeSyncModal);
+  const syncDisconnect = $("#syncDisconnectBtn");
+  if(syncDisconnect) syncDisconnect.addEventListener("click", ()=>{
+    if(window.SPSSync) window.SPSSync.disconnect();
+    closeSyncModal();
+    updateSyncUI("local");
+    showToast("Cloud sync off — this device is local-only");
+  });
+  const syncModal = $("#syncModal");
+  if(syncModal) syncModal.addEventListener("click", e=>{ if(e.target === syncModal) closeSyncModal(); });
+  const syncPathInput = $("#syncPathInput");
+  if(syncPathInput) syncPathInput.addEventListener("input", updateSyncRulesPreview);
+
   $("#teacherLookupSelect").addEventListener("change", e=>{
     UI.selectedTeacher = e.target.value;
     renderTeachersView();
@@ -4734,6 +4829,7 @@ function wire(){
     if(e.key === "Escape"){
       closePopover();
       closeAuthModal();
+      closeSyncModal();
       toggleLogoLightbox(false);
     }
   });
@@ -4775,7 +4871,8 @@ function init(){
     else if(UI.activeTab === "absent") renderAbsentDesk();
   }, 60000);
 
-  // Start optional Firebase RTDB live sync (falls back cleanly to localStorage)
+  // Start optional Cloud Sync (Firebase RTDB REST; falls back cleanly to localStorage)
+  updateSyncUI(window.SPSSync ? window.SPSSync.getStatus() : "local");
   if(window.SPSSync && typeof window.SPSSync.init === "function"){
     window.SPSSync.init((remoteState)=>{
       if(!remoteState || typeof remoteState !== "object") return;
@@ -4785,9 +4882,13 @@ function init(){
       STATE.currentDay = keepDay;
       migrateTeacherIdentities();
       rebuildCaches();
+      try{ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }catch(e){}
       renderAll();
       _applyingRemote = false;
       showToast("Timetable synced from another device");
+    }, {
+      getState: ()=>STATE,
+      onStatus: (status)=> updateSyncUI(status)
     });
   }
 }

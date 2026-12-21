@@ -21,8 +21,9 @@ School timetable.Sarkar Industries/
 ├── README.md                         ← This guide
 ├── src/
 │   ├── styles.css                    ← Palette 1 & 2, frosted glass UI, responsive PC/phone, print CSS
-│   ├── app.js                        ← Complete RAW data, Edit Mode, Absent Desk, optional password lock
-│   └── sync.js                       ← Firebase RTDB v10 live sync + automatic localStorage fallback
+│   ├── live-time.js                  ← Real live IST (Asia/Kolkata) network time engine
+│   ├── sync.js                       ← Firebase RTDB REST live sync + offline queue & localStorage fallback
+│   └── app.js                        ← Complete RAW data, Edit Mode, Absent Desk, SHA-256 admin lock
 ├── assets/
 │   ├── school-emblem.png             ← Circular Santipur Public School emblem (cleaned)
 │   ├── icon-192.png                  ← 192×192 PWA icon
@@ -82,14 +83,32 @@ Every source file is plain UTF-8 text with clean indentation (no minification):
 
 ---
 
-## 4. Optional Live Cloud Sync (Firebase RTDB v10)
+## 4. Optional Live Cloud Sync (Firebase Realtime Database REST)
 
-By default the app runs **100% offline** using `localStorage` (`spstt_state_v1`). To sync absences and edits live across multiple PCs and phones:
+By default the app runs **100% offline** using `localStorage` (`spstt_state_v1`) and displays **`Local Only`** in the top bar. No SDK or build step is required to enable live multi-device sync:
 
 1. Create a free Firebase project at <https://console.firebase.google.com/>.
-2. Create a **Realtime Database**.
-3. Open `src/sync.js` in Notepad and paste your web app's config values into `FIREBASE_CONFIG` (especially `databaseURL`).
-4. When online, edits sync automatically across devices; when offline, it falls back seamlessly to `localStorage`.
+2. Open **Build → Realtime Database → Create Database** and copy its database URL (ends with `.firebasedatabase.app` or `.firebaseio.com`).
+3. Under **Realtime Database → Rules**, allow the sync key used by the app (default shown inside the panel) and click **Publish**:
+   ```json
+   {
+     "rules": {
+       "santipur_public_school": {
+         ".read": true,
+         ".write": true
+       }
+     }
+   }
+   ```
+4. Open the app (Web, Android `.apk`, or Windows `.exe`), click **Unlock** (admin password required), then click the **`Local Only`** chip in the top bar to open **Cloud Sync**.
+5. Paste the Realtime Database URL, keep the same **Sync key** on every device (`santipur_public_school/state_v1`), and click **Save & Connect**.
+
+### How Sync Behaves
+- Saves locally first (`spstt_state_v1`), then pushes changes to the cloud within ~`350 ms`.
+- Polls every `2.5 s` so edits and absence marks appear across all connected phones and PCs within seconds.
+- Uses verified live IST timestamps (`SPSLiveTime`) so a device with a skewed system clock does not overwrite newer edits.
+- Queues edits while offline (**`Offline`** chip) and flushes them automatically once reconnected (**`Synced`** chip).
+- Per-device sync settings are stored in `localStorage` under **`spstt_sync_config_v1`**. To hard-code a default URL for all fresh installs, set `FIREBASE_CONFIG.databaseURL` in `src/sync.js` and run `rebuild-installers.bat`.
 
 ---
 

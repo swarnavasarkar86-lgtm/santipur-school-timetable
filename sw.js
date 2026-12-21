@@ -2,10 +2,10 @@
    Santipur Public School — Offline Service Worker (sw.js)
    Uses relative ./ paths so it works cleanly on GitHub Pages subpaths
    (/santipur-school-timetable/) and standalone local servers.
-   NEVER caches time checks (HEAD, ?_t=, timeapi.io, worldtimeapi.org).
+   NEVER caches time checks or cloud sync JSON (HEAD, ?_t=, *.json, timeapi.io, worldtimeapi.org).
    ===================================================================== */
 
-const CACHE_NAME = "sps-timetable-v6";
+const CACHE_NAME = "sps-timetable-v7";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -43,10 +43,11 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   const reqUrl = new URL(req.url);
 
-  // Network-only bypass for all live time checks (never return stale Date headers)
+  // Network-only bypass for all live time checks and JSON sync endpoints
   if (
     req.method !== "GET" ||
     reqUrl.searchParams.has("_t") ||
+    reqUrl.pathname.endsWith(".json") ||
     reqUrl.hostname.includes("timeapi.io") ||
     reqUrl.hostname.includes("worldtimeapi.org")
   ) {
