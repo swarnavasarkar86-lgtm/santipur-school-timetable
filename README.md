@@ -83,25 +83,23 @@ Every source file is plain UTF-8 text with clean indentation (no minification):
 
 ---
 
-## 4. Optional Live Cloud Sync (Firebase Realtime Database REST)
+## 4. Live Cloud Sync (Firebase Realtime Database REST)
 
-By default the app runs **100% offline** using `localStorage` (`spstt_state_v1`) and displays **`Local Only`** in the top bar. No SDK or build step is required to enable live multi-device sync:
+Live multi-device sync is **pre-configured out of the box** using Santipur Public School's Firebase Realtime Database (`santipur_public_school/state_v1`), with automatic offline-first `localStorage` fallback (`spstt_state_v1`).
 
-1. Create a free Firebase project at <https://console.firebase.google.com/>.
-2. Open **Build → Realtime Database → Create Database** and copy its database URL (ends with `.firebasedatabase.app` or `.firebaseio.com`).
-3. Under **Realtime Database → Rules**, allow the sync key used by the app (default shown inside the panel) and click **Publish**:
-   ```json
-   {
-     "rules": {
-       "santipur_public_school": {
-         ".read": true,
-         ".write": true
-       }
-     }
-   }
-   ```
-4. Open the app (Web, Android `.apk`, or Windows `.exe`), click **Unlock** (admin password required), then click the **`Local Only`** chip in the top bar to open **Cloud Sync**.
-5. Paste the Realtime Database URL, keep the same **Sync key** on every device (`santipur_public_school/state_v1`), and click **Save & Connect**.
+- Open the app on any phone or PC — it connects automatically (**`Synced`** green dot in the top bar).
+- To change or disconnect the database on a specific device, click **Unlock** (admin password required) → click the **`Synced`** / **`Offline`** / **`Local Only`** chip in the top bar → update the URL or click **Disconnect**.
+- In Firebase **Realtime Database → Rules**, ensure this rule stays published:
+  ```json
+  {
+    "rules": {
+      "santipur_public_school": {
+        ".read": true,
+        ".write": true
+      }
+    }
+  }
+  ```
 
 ### How Sync Behaves
 - Saves locally first (`spstt_state_v1`), then pushes changes to the cloud within ~`350 ms`.

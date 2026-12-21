@@ -5,7 +5,7 @@
    NEVER caches time checks or cloud sync JSON (HEAD, ?_t=, *.json, timeapi.io, worldtimeapi.org).
    ===================================================================== */
 
-const CACHE_NAME = "sps-timetable-v7";
+const CACHE_NAME = "sps-timetable-v8";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

@@ -27,8 +27,11 @@
   const PUSH_DEBOUNCE_MS = 350;
   const REQUEST_TIMEOUT_MS = 9000;
 
-  // Optional hard-coded default. Leave empty to use the in-app Cloud Sync panel.
-  const FIREBASE_CONFIG = { databaseURL: "" };
+  // Live Firebase Realtime Database URL (pre-configured for all devices).
+  // Individual devices can still override or disconnect via the Cloud Sync panel.
+  const FIREBASE_CONFIG = {
+    databaseURL: "https://santipur-timetable-default-rtdb.asia-southeast1.firebasedatabase.app"
+  };
 
   const CLIENT_ID = "cli_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
