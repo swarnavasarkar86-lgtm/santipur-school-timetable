@@ -83,13 +83,14 @@ Every source file is plain UTF-8 text with clean indentation (no minification):
 
 ---
 
-## 4. Live Cloud Sync (Firebase Realtime Database REST)
+## 4. Live Cloud Sync (Online-Only — Offline Mode Disabled)
 
-Live multi-device sync is **pre-configured out of the box** using Santipur Public School's Firebase Realtime Database (`santipur_public_school/state_v1`), with automatic offline-first `localStorage` fallback (`spstt_state_v1`).
+Offline caching, service-worker storage, and `localStorage` fallback are **completely turned off**. Every device always reads and writes live to Santipur Public School's Firebase Realtime Database (`santipur_public_school/state_v1`).
 
-- Open the app on any phone or PC — it connects automatically (**`Synced`** green dot in the top bar).
-- To change or disconnect the database on a specific device, click **Unlock** (admin password required) → click the **`Synced`** / **`Offline`** / **`Local Only`** chip in the top bar → update the URL or click **Disconnect**.
-- In Firebase **Realtime Database → Rules**, ensure this rule stays published:
+- With internet: displays the green **`Live Sync`** dot in the top bar and syncs changes across all devices within ~2.5 seconds.
+- Without internet: shows an **Internet Connection Required** overlay with a **Retry Connection** button instead of loading stale offline data or queueing edits.
+- Legacy service workers and caches are automatically removed on page load (`sw.js` self-unregisters).
+- In Firebase **Realtime Database → Rules**, keep this rule published:
   ```json
   {
     "rules": {

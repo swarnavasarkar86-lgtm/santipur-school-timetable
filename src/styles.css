@@ -1889,6 +1889,12 @@ button { cursor: pointer; }
   gap: 8px;
   margin-left: auto;
 }
+.offline-overlay {
+  z-index: 950;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+.offline-card { width: min(440px, 100%); }
 
 /* Print still expands cleanly */
 @media print {

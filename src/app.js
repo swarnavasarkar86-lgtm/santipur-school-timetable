@@ -3152,35 +3152,18 @@ function currentActivePeriodId(day){
 }
 function buildLiveBadge(){
   const info = getLiveInfo();
-  const dot = info.verified ? "● Live IST" : "○ Offline Clock";
+  const dot = info.verified ? "● Live IST" : "○ Syncing IST…";
   return el("span", {
     class: "live-ist-pill " + (info.verified ? "verified" : "offline"),
-    title: info.verified ? `Time verified via ${info.source} (Asia/Kolkata)` : "No internet — using device clock in Asia/Kolkata",
+    title: info.verified ? `Time verified via ${info.source} (Asia/Kolkata)` : "Verifying live IST time from the internet…",
     text: `${dot} • ${info.dateLabel}`
   });
 }
 
 function loadState(){
-  try{
-    const rawStr = localStorage.getItem(LS_KEY);
-    if(rawStr){
-      const parsed = JSON.parse(rawStr);
-      const fresh = freshState();
-      STATE = Object.assign(fresh, parsed);
-      STATE.school = Object.assign(fresh.school, parsed.school || {});
-      STATE.routines = parsed.routines ? parsed.routines : fresh.routines;
-      STATE.absences = parsed.absences && typeof parsed.absences === "object" ? parsed.absences : {};
-      STATE.overrides = parsed.overrides && typeof parsed.overrides === "object" ? parsed.overrides : {};
-      if(STATE.theme !== "palette1" && STATE.theme !== "palette2") STATE.theme = "palette1";
-      if(!STATE.routines[STATE.selectedClass]) STATE.selectedClass = "X";
-      // Never restore yesterday's saved day — always snap to live IST day on startup
-      const live = getLiveInfo();
-      STATE.currentDay = live.dayKey;
-      _lastLiveDayKey = live.dayKey;
-      migrateTeacherIdentities();
-      return;
-    }
-  }catch(e){}
+  // Online-only mode: do not load stale offline state from localStorage.
+  // Clear legacy offline state key and hydrate directly from Firebase Cloud Sync.
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
   STATE = freshState();
   const live = getLiveInfo();
   STATE.currentDay = live.dayKey;
@@ -3334,7 +3317,7 @@ function lockAdmin(){
 
 let _applyingRemote = false;
 function saveState(){
-  try{ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }catch(e){}
+  // Online-only mode: push changes directly to Firebase Cloud Sync (no offline localStorage cache).
   if(!_applyingRemote && window.SPSSync && typeof window.SPSSync.pushState === "function"){
     window.SPSSync.pushState(STATE);
   }
@@ -4557,16 +4540,16 @@ function buildPrintSheet(){
   ]));
 }
 
-/* ---------------- CLOUD SYNC UI ---------------- */
-const SYNC_LABELS = { local: "Local Only", connecting: "Connecting…", synced: "Synced", offline: "Offline" };
+/* ---------------- CLOUD SYNC UI (ONLINE-ONLY) ---------------- */
+const SYNC_LABELS = { local: "No Cloud", connecting: "Connecting…", synced: "Live Sync", offline: "No Internet" };
 const SYNC_TIPS = {
-  local: "Local only — data is saved on this device. Click to set up cloud sync.",
-  connecting: "Connecting to cloud sync…",
-  synced: "Cloud sync is ON — changes sync across devices automatically.",
-  offline: "Offline — changes are saved here and will sync when internet returns."
+  local: "Cloud database URL is not set.",
+  connecting: "Connecting to live cloud database…",
+  synced: "Live cloud sync is ON — changes sync across all devices automatically.",
+  offline: "No internet connection — offline mode is turned off."
 };
 function updateSyncUI(status){
-  const st = SYNC_LABELS[status] ? status : "local";
+  const st = SYNC_LABELS[status] ? status : "connecting";
   const btn = $("#syncBtn");
   if(btn){
     btn.classList.remove("local", "connecting", "synced", "offline");
@@ -4578,10 +4561,15 @@ function updateSyncUI(status){
   if(lbl) lbl.textContent = SYNC_LABELS[st];
   const ms = $("#syncModalStatus");
   if(ms){
-    if(st === "synced") ms.textContent = "Connected — this device is syncing with all devices that use this database.";
-    else if(st === "connecting") ms.textContent = "Connecting to the cloud database…";
-    else if(st === "offline") ms.textContent = "Offline — edits are saved here and will sync when internet returns.";
-    else ms.textContent = "Local only — data is saved on this device. Add a database URL to sync across devices.";
+    if(st === "synced") ms.textContent = "Connected — online-only live sync is active across all devices.";
+    else if(st === "connecting") ms.textContent = "Connecting to the live cloud database…";
+    else if(st === "offline") ms.textContent = "No internet — offline mode is turned off. Reconnect to continue.";
+    else ms.textContent = "Enter a Firebase Realtime Database URL to connect.";
+  }
+  const ov = $("#offlineOverlay");
+  if(ov){
+    const showBlock = (st === "offline");
+    ov.classList.toggle("hidden", !showBlock);
   }
 }
 function updateSyncRulesPreview(){
@@ -4792,12 +4780,14 @@ function wire(){
   });
   const syncCancel = $("#syncCancelBtn");
   if(syncCancel) syncCancel.addEventListener("click", closeSyncModal);
-  const syncDisconnect = $("#syncDisconnectBtn");
-  if(syncDisconnect) syncDisconnect.addEventListener("click", ()=>{
-    if(window.SPSSync) window.SPSSync.disconnect();
-    closeSyncModal();
-    updateSyncUI("local");
-    showToast("Cloud sync off — this device is local-only");
+  const offlineRetry = $("#offlineRetryBtn");
+  if(offlineRetry) offlineRetry.addEventListener("click", ()=>{
+    if(window.SPSSync && typeof window.SPSSync.retry === "function"){
+      updateSyncUI("connecting");
+      window.SPSSync.retry();
+    } else {
+      location.reload();
+    }
   });
   const syncModal = $("#syncModal");
   if(syncModal) syncModal.addEventListener("click", e=>{ if(e.target === syncModal) closeSyncModal(); });
@@ -4871,8 +4861,8 @@ function init(){
     else if(UI.activeTab === "absent") renderAbsentDesk();
   }, 60000);
 
-  // Start optional Cloud Sync (Firebase RTDB REST; falls back cleanly to localStorage)
-  updateSyncUI(window.SPSSync ? window.SPSSync.getStatus() : "local");
+  // Start online-only Firebase Cloud Sync (offline mode disabled)
+  updateSyncUI(window.SPSSync ? window.SPSSync.getStatus() : "connecting");
   if(window.SPSSync && typeof window.SPSSync.init === "function"){
     window.SPSSync.init((remoteState)=>{
       if(!remoteState || typeof remoteState !== "object") return;
@@ -4882,7 +4872,6 @@ function init(){
       STATE.currentDay = keepDay;
       migrateTeacherIdentities();
       rebuildCaches();
-      try{ localStorage.setItem(LS_KEY, JSON.stringify(STATE)); }catch(e){}
       renderAll();
       _applyingRemote = false;
       showToast("Timetable synced from another device");

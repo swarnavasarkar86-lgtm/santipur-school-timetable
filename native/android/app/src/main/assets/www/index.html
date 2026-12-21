@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Santipur Public School — Timetable &amp; Substitution Desk</title>
-  <meta name="description" content="Offline-first Digital Timetable, Inline Routine Editor, and 2-Click Teacher Substitution Desk for Santipur Public School (CBSE Aff. No. 2430407, Session 2026-27).">
+  <meta name="description" content="Online-only live-synced Digital Timetable, Inline Routine Editor, and 2-Click Teacher Substitution Desk for Santipur Public School (CBSE Aff. No. 2430407, Session 2026-27).">
   <meta name="theme-color" content="#9DBDB8" id="metaThemeColor">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -103,9 +103,9 @@
           </svg>
           <span>Quick Reset</span>
         </button>
-        <button type="button" class="top-btn sync-btn local" id="syncBtn" title="Cloud sync status — click to set up live sync across devices">
+        <button type="button" class="top-btn sync-btn connecting" id="syncBtn" title="Live cloud sync status">
           <span class="sync-dot" aria-hidden="true"></span>
-          <span id="syncBtnLabel">Local Only</span>
+          <span id="syncBtnLabel">Connecting…</span>
         </button>
         <button type="button" class="top-btn lock-btn" id="lockBtn" title="Unlock or Lock Admin Controls" aria-pressed="false">
           <svg id="lockIconClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -285,7 +285,7 @@
       </div>
       <div>
         <h2 class="auth-title" id="syncTitle">Cloud Sync</h2>
-        <p class="auth-sub" id="syncModalStatus">Local only — data is saved on this device.</p>
+        <p class="auth-sub" id="syncModalStatus">Connecting to the live cloud database…</p>
       </div>
     </div>
     <label class="field-label" for="syncUrlInput">Firebase Realtime Database URL</label>
@@ -305,15 +305,40 @@
     }
   }
 }</pre>
-    <p class="sync-help">Changes save on this device first and sync when online. Edits and absent marks appear on all connected devices within a few seconds.</p>
+    <p class="sync-help">Online-only mode is active. Offline caching and local-only mode are disabled so every device always displays the live timetable.</p>
     <div class="auth-actions sync-actions">
-      <button type="button" class="pop-btn danger hidden" id="syncDisconnectBtn">Disconnect</button>
       <div class="sync-actions-right">
         <button type="button" class="pop-btn" id="syncCancelBtn">Cancel</button>
         <button type="submit" class="pop-btn primary" id="syncSaveBtn">Save &amp; Connect</button>
       </div>
     </div>
   </form>
+</div>
+
+<!-- Online-Only Connection Required Overlay -->
+<div class="auth-backdrop offline-overlay hidden" id="offlineOverlay" role="alertdialog" aria-modal="true" aria-labelledby="offlineTitle">
+  <div class="auth-card offline-card">
+    <div class="auth-head">
+      <div class="auth-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="1" y1="1" x2="23" y2="23"></line>
+          <path d="M16.72 11.06A10.94 10.94 0 0 1 19 12.55"></path>
+          <path d="M5 12.55a10.94 10.94 0 0 1 5.17-2.39"></path>
+          <path d="M10.71 5.05A16 16 0 0 1 22.58 9"></path>
+          <path d="M1.42 9a15.91 15.91 0 0 1 4.7-2.88"></path>
+          <path d="M8.53 16.11a6 6 0 0 1 6.95 0"></path>
+          <line x1="12" y1="20" x2="12.01" y2="20"></line>
+        </svg>
+      </div>
+      <div>
+        <h2 class="auth-title" id="offlineTitle">Internet Connection Required</h2>
+        <p class="auth-sub" id="offlineSub">Offline mode is turned off. Connect to the internet to load and sync the live timetable.</p>
+      </div>
+    </div>
+    <div class="auth-actions">
+      <button type="button" class="pop-btn primary" id="offlineRetryBtn">Retry Connection</button>
+    </div>
+  </div>
 </div>
 
 <!-- Shared Inline Popover Backdrop & Popover -->
@@ -331,10 +356,16 @@
   <script src="./src/sync.js"></script>
   <script src="./src/app.js"></script>
   <script>
-    if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost" || location.hostname === "127.0.0.1")) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
-      });
+    // Offline mode is completely disabled: unregister any legacy service workers & clear caches.
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((regs) => {
+        regs.forEach((r) => r.unregister().catch(() => {}));
+      }).catch(() => {});
+    }
+    if ("caches" in window) {
+      caches.keys().then((keys) => {
+        keys.forEach((k) => caches.delete(k).catch(() => {}));
+      }).catch(() => {});
     }
   </script>
 </body>

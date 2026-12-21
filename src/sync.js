@@ -1,21 +1,9 @@
 /* =====================================================================
    Santipur Public School — Live Cloud Sync (src/sync.js)
-   Firebase Realtime Database REST sync (no SDK needed) with automatic
-   offline-first localStorage fallback (spstt_state_v1).
-
-   HOW IT WORKS:
-   - Every change is saved locally first (localStorage) and then pushed to
-     <databaseURL>/<path>.json in Firebase Realtime Database.
-   - Each device polls the same URL every 2.5 s. When another device writes
-     newer data, the app applies it and shows "Timetable synced from another
-     device".
-   - Offline edits stay queued and are pushed as soon as the device is online.
-   - No URL set -> local-only mode (same as before).
-
-   HOW TO ENABLE:
-   - Unlock the app, click the "Local Only" chip in the top bar, paste the
-     Realtime Database URL (and keep the same sync key on all devices).
-   - Or paste a URL into FIREBASE_CONFIG.databaseURL below and rebuild.
+   ONLINE-ONLY Firebase Realtime Database REST sync (offline mode OFF).
+   - Every change pushes directly to <databaseURL>/<path>.json in Firebase.
+   - Polls every 2.5 s so all connected devices stay live in real time.
+   - Offline mode, local-only fallback, and offline edit queues are disabled.
    ===================================================================== */
 
 (function () {
@@ -24,19 +12,18 @@
   const LS_CONFIG_KEY = "spstt_sync_config_v1";
   const DEFAULT_PATH = "santipur_public_school/state_v1";
   const POLL_MS = 2500;
-  const PUSH_DEBOUNCE_MS = 350;
+  const PUSH_DEBOUNCE_MS = 120;
   const REQUEST_TIMEOUT_MS = 9000;
 
-  // Live Firebase Realtime Database URL (pre-configured for all devices).
-  // Individual devices can still override or disconnect via the Cloud Sync panel.
+  // Live Firebase Realtime Database URL (enforced for online-only sync).
   const FIREBASE_CONFIG = {
     databaseURL: "https://santipur-timetable-default-rtdb.asia-southeast1.firebasedatabase.app"
   };
 
   const CLIENT_ID = "cli_" + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
 
-  let _config = { databaseURL: "", path: DEFAULT_PATH };
-  let _status = "local"; // "local" | "connecting" | "synced" | "offline"
+  let _config = { databaseURL: FIREBASE_CONFIG.databaseURL, path: DEFAULT_PATH };
+  let _status = "connecting"; // "connecting" | "synced" | "offline" (no internet)
   let _onRemoteState = null;
   let _onStatus = null;
   let _getLocalState = null;
@@ -164,9 +151,9 @@
       if (!_pendingState) _dirty = false;
       setStatus("synced");
     } catch (e) {
-      // Keep the unsent state. The next poll / online event retries it.
-      if (!_pendingState) { _pendingState = state; _pendingSince = stamp; }
-      _dirty = true;
+      // Online-only mode: do not queue offline edits silently.
+      _pendingState = null;
+      _dirty = false;
       setStatus("offline");
     } finally {
       _pushing = false;
@@ -319,18 +306,22 @@
   }
 
   function disconnect() {
+    // Online-only mode: reset to default live Firebase database instead of local-only.
     try { localStorage.removeItem(LS_CONFIG_KEY); } catch (e) {}
-    _config = { databaseURL: "", path: DEFAULT_PATH };
+    _config = { databaseURL: FIREBASE_CONFIG.databaseURL, path: DEFAULT_PATH };
     _dirty = false;
     _pendingState = null;
     _pendingSince = 0;
     _seeded = false;
     _lastRemoteStamp = 0;
     _lastRemoteClient = "";
-    stopTimers();
-    _status = "local";
-    emitStatus();
+    if (_initStarted) startSync();
     return _status;
+  }
+
+  function retry() {
+    setStatus("connecting");
+    return syncNow();
   }
 
   async function syncNow() {
@@ -361,6 +352,8 @@
     configure: configure,
     disconnect: disconnect,
     syncNow: syncNow,
+    retry: retry,
+    isOnlineOnly: true,
     validateConfig: validateConfig
   };
 })();
