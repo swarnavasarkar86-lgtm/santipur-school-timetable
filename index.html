@@ -103,10 +103,10 @@
           </svg>
           <span>Quick Reset</span>
         </button>
-        <button type="button" class="top-btn sync-btn connecting" id="syncBtn" title="Live cloud sync status">
+        <span class="top-btn sync-btn connecting" id="syncBtn" role="status" aria-live="polite" title="Live cloud sync status">
           <span class="sync-dot" aria-hidden="true"></span>
           <span id="syncBtnLabel">Connecting…</span>
-        </button>
+        </span>
         <button type="button" class="top-btn lock-btn" id="lockBtn" title="Unlock or Lock Admin Controls" aria-pressed="false">
           <svg id="lockIconClosed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
@@ -270,47 +270,6 @@
     <div class="auth-actions">
       <button type="button" class="pop-btn" id="authCancelBtn">Cancel</button>
       <button type="submit" class="pop-btn primary" id="authSubmitBtn">Unlock</button>
-    </div>
-  </form>
-</div>
-
-<!-- Cloud Sync Settings Modal (Firebase Realtime Database URL) -->
-<div class="auth-backdrop hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
-  <form class="auth-card sync-card" id="syncForm" autocomplete="off" novalidate>
-    <div class="auth-head">
-      <div class="auth-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10Z"></path>
-        </svg>
-      </div>
-      <div>
-        <h2 class="auth-title" id="syncTitle">Cloud Sync</h2>
-        <p class="auth-sub" id="syncModalStatus">Connecting to the live cloud database…</p>
-      </div>
-    </div>
-    <label class="field-label" for="syncUrlInput">Firebase Realtime Database URL</label>
-    <input type="url" id="syncUrlInput" class="field-input" placeholder="https://your-project-default-rtdb.firebaseio.com" aria-label="Firebase Realtime Database URL" spellcheck="false">
-    <label class="field-label" for="syncPathInput">Sync key (use the same key on every device)</label>
-    <input type="text" id="syncPathInput" class="field-input" value="santipur_public_school/state_v1" aria-label="Sync key" spellcheck="false">
-    <div class="auth-error hidden" id="syncError" role="alert"></div>
-    <p class="sync-help">
-      Create a free project at <strong>console.firebase.google.com</strong>, open <strong>Realtime Database</strong>, and copy its URL here.
-      In Database → Rules, allow this sync key:
-    </p>
-    <pre class="sync-rules" id="syncRules">{
-  "rules": {
-    "santipur_public_school": {
-      ".read": true,
-      ".write": true
-    }
-  }
-}</pre>
-    <p class="sync-help">Online-only mode is active. Offline caching and local-only mode are disabled so every device always displays the live timetable.</p>
-    <div class="auth-actions sync-actions">
-      <div class="sync-actions-right">
-        <button type="button" class="pop-btn" id="syncCancelBtn">Cancel</button>
-        <button type="submit" class="pop-btn primary" id="syncSaveBtn">Save &amp; Connect</button>
-      </div>
     </div>
   </form>
 </div>
