@@ -39,6 +39,7 @@
   let _polling = false;
   let _lastRemoteStamp = 0;
   let _lastRemoteClient = "";
+  let _lastStamp = 0; // Monotonic write stamps (live-time source switches can step the clock back by <1 s)
   let _seeded = false;
   let _listenersAttached = false;
   let _initStarted = false;
@@ -119,6 +120,14 @@
       }
     } catch (e) {}
     return Date.now();
+  }
+
+  function nextStamp() {
+    // Always newer than this device's last stamp AND the last cloud stamp it saw,
+    // so other devices never ignore an edit because of small clock-offset differences.
+    const t = Math.max(nowMs(), _lastStamp + 1, _lastRemoteStamp + 1);
+    _lastStamp = t;
+    return t;
   }
 
   function feedServerTime(res) {
@@ -224,21 +233,17 @@
       if (!_pendingState) _dirty = false;
       setStatus("synced");
     } catch (e) {
-      // Allow brief transient retries before dropping/declaring offline.
-      if (_failCount + 1 < FAIL_THRESHOLD && !_pendingState) {
+      // Keep the unsaved edit pending (unless a newer edit replaced it) and retry
+      // until Firebase accepts it, so a short outage never loses a change silently.
+      if (!_pendingState) {
         _pendingState = state;
         _pendingSince = stamp;
-        _dirty = true;
-        recordFailure();
-        schedulePush(RETRY_DELAY_MS);
-      } else {
-        _pendingState = null;
-        _dirty = false;
-        recordFailure();
       }
+      _dirty = true;
+      recordFailure();
     } finally {
       _pushing = false;
-      if (_pendingState && _failCount === 0 && navigator.onLine) schedulePush(60);
+      if (_pendingState) schedulePush(_failCount === 0 ? 60 : RETRY_DELAY_MS);
     }
   }
 
@@ -280,7 +285,7 @@
       const local = _getLocalState();
       if (local) {
         _pendingState = local;
-        _pendingSince = nowMs();
+        _pendingSince = nextStamp();
         _dirty = true;
         await flushPush();
         return;
@@ -313,7 +318,7 @@
     if (!isConfigured()) return;
     if (!stateObj || typeof stateObj !== "object") return;
     _pendingState = stateObj;
-    _pendingSince = nowMs();
+    _pendingSince = nextStamp();
     _dirty = true;
     schedulePush();
   }

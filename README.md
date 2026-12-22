@@ -3,17 +3,17 @@
 **CBSE Aff. No. 2430407 • Session 2026–27**  
 **Created by Sarkar Industries**
 
-Offline-first web app, installable PWA, **Android `.apk`**, and **Windows `.exe`** for viewing, editing, printing, and managing daily teacher substitutions across Classes I (Maitree) through Class X.
+Online live-sync web app, installable PWA, **Android `.apk`**, and **Windows `.exe`** for viewing, editing, printing, and managing daily teacher substitutions across Classes I (Maitree) through Class X.
 
 ---
 
 ## Project Layout
 
 ```text
-School timetable.Sarkar Industries/
-├── index.html                        ← Main web app (double-click to open offline)
+School timetable - WIP 2026-12-21/
+├── index.html                        ← Main web app (needs internet for live sync)
 ├── manifest.json                     ← PWA install manifest (relative ./ paths)
-├── sw.js                             ← Offline service worker (relative ./ paths)
+├── sw.js                             ← Cleanup worker: deletes old offline caches and unregisters itself
 ├── .nojekyll                         ← Keeps GitHub Pages from ignoring assets
 ├── .gitignore                        ← Ignores OS junk and native build caches
 ├── deploy-to-github.bat              ← 1-click commit & push to GitHub Pages
@@ -22,7 +22,7 @@ School timetable.Sarkar Industries/
 ├── src/
 │   ├── styles.css                    ← Palette 1 & 2, frosted glass UI, responsive PC/phone, print CSS
 │   ├── live-time.js                  ← Real live IST (Asia/Kolkata) network time engine
-│   ├── sync.js                       ← Firebase RTDB REST live sync + offline queue & localStorage fallback
+│   ├── sync.js                       ← Firebase RTDB REST live sync (online-only, no offline mode)
 │   └── app.js                        ← Complete RAW data, Edit Mode, Absent Desk, SHA-256 admin lock
 ├── assets/
 │   ├── school-emblem.png             ← Circular Santipur Public School emblem (cleaned)
@@ -44,17 +44,17 @@ School timetable.Sarkar Industries/
 
 ## 1. Quick Start (Office PC / Phone / Tablet)
 
-- **Web (Offline):** Double-click **`index.html`** inside this folder.
+- **Web:** Double-click **`index.html`** inside this folder (keep internet on).
 - **Windows App:** Double-click **`installers\Santipur-Timetable-Windows.exe`** — it works standalone even if copied solo to a USB drive and opens in a dedicated app window with the school emblem icon.
-- **Android App:** Copy **`installers\Santipur-Timetable-Android.apk`** to any Android phone/tablet (Android 6.0+) and tap to install (enable *Install unknown apps* if prompted). Everything runs 100% offline, and clicking **Print / PDF** opens Android's native Print / Save-as-PDF sheet.
+- **Android App:** Copy **`installers\Santipur-Timetable-Android.apk`** to any Android phone/tablet (Android 6.0+) and tap to install (enable *Install unknown apps* if prompted). The app needs internet for live data; clicking **Print / PDF** opens Android's native Print / Save-as-PDF sheet.
 
-All local changes are saved automatically in browser storage under key **`spstt_state_v1`**.
+All changes are saved straight to the Firebase live database. The old local storage key **`spstt_state_v1`** is cleared when the app starts.
 
 ---
 
 ## 2. Everyday Controls
 
-- **Timetable:** Full single-screen horizontal **Days × Periods** register (`Assembly` → `Zero: Meditation Everyone` → `1st`–`4th` → `BREAK / RECESS` → `5th`–`7th` → `CTP`, plus Saturday's short schedule). Fits cleanly with the 4-tab pill dock with zero scrolling on PC/laptop/projector screens (`1280×720`, `1366×768`, `1440×900+`).
+- **Timetable:** Full single-screen horizontal **Days × Periods** register (`Assembly` → `Zero Period: Meditation Everyone` → `1`–`3` → `RECESS` → `4`–`7` → `CTP`, plus Saturday's short schedule). Fits cleanly with the 4-tab pill dock with zero scrolling on PC/laptop/projector screens (`1280×720`, `1366×768`, `1440×900+`).
 - **Edit Grid (or `Edit Mode` switch):** Click any period cell to change **Subject**, swap **Teacher** (free teachers listed first), or mark **Blank / Free**.
 - **Absent Desk (2 Clicks):**
   1. Pick the day (`Mon`–`Sat`), choose **Full Day** or **Part of Day**, and tap absent teacher cards.
@@ -72,7 +72,7 @@ All local changes are saved automatically in browser storage under key **`spstt_
 Every source file is plain UTF-8 text with clean indentation (no minification):
 
 - **Edit teacher names or default routines:** Open `src/app.js` in Notepad and edit `const RAW = { ... };`.
-  - If your browser already saved older routines in `localStorage`, clear site data (or run `localStorage.removeItem("spstt_state_v1")` in DevTools Console) to reload fresh defaults.
+  - `RAW` is the starting data for an empty database. When cloud data already exists in Firebase, it overrides `RAW`; update the cloud data too (or clear `santipur_public_school/state_v1` in Firebase) to see new defaults on all devices.
 - **Admin Password Lock (Active by Default — SHA-256):** Open `src/app.js` in Notepad and find `ADMIN_PASSWORD_HASH`.
   - **Public (no password):** `Timetable` and `Teachers` views.
   - **Protected:** `Edit Grid`, `Edit Mode`, `Absent Desk`, `Auto-Assign Cover`, `Clear Absent`, `Quick Reset`, and inline edit/reassign pencils.
@@ -88,7 +88,7 @@ Every source file is plain UTF-8 text with clean indentation (no minification):
 Offline caching, service-worker storage, and `localStorage` fallback are **completely turned off**. Every device always reads and writes live to Santipur Public School's Firebase Realtime Database (`santipur_public_school/state_v1`).
 
 - With internet: displays the green **`Live Sync`** dot in the top bar and syncs changes across all devices within ~2.5 seconds.
-- Without internet: shows an **Internet Connection Required** overlay with a **Retry Connection** button instead of loading stale offline data or queueing edits.
+- Without internet: shows an **Internet Connection Required** overlay with a **Retry Connection** button instead of loading stale offline data.
 - Legacy service workers and caches are automatically removed on page load (`sw.js` self-unregisters).
 - In Firebase **Realtime Database → Rules**, keep this rule published:
   ```json
@@ -103,11 +103,12 @@ Offline caching, service-worker storage, and `localStorage` fallback are **compl
   ```
 
 ### How Sync Behaves
-- Saves locally first (`spstt_state_v1`), then pushes changes to the cloud within ~`350 ms`.
-- Polls every `2.5 s` so edits and absence marks appear across all connected phones and PCs within seconds.
-- Uses verified live IST timestamps (`SPSLiveTime`) so a device with a skewed system clock does not overwrite newer edits.
-- Queues edits while offline (**`Offline`** chip) and flushes them automatically once reconnected (**`Synced`** chip).
-- Per-device sync settings are stored in `localStorage` under **`spstt_sync_config_v1`**. To hard-code a default URL for all fresh installs, set `FIREBASE_CONFIG.databaseURL` in `src/sync.js` and run `rebuild-installers.bat`.
+- The Firebase database URL is set in `src/sync.js` (`FIREBASE_CONFIG.databaseURL`), so fresh installs sync with no setup.
+- On startup the app pulls the live cloud state. It does not push until that first pull finishes, so a new tab never overwrites good cloud data with defaults.
+- Grid edits, absence marks, auto-assigned covers and palette changes all push to Firebase after a ~`120 ms` delay. The app polls every `2.5 s`, so edits and absence marks appear on all connected phones and PCs within seconds.
+- Each write gets a live IST timestamp (`SPSLiveTime`). A new write is always newer than this device's last write and the last cloud write it saw, so another device never skips an edit because of small clock differences.
+- No internet: the chip shows **`Connecting…`**, then **`No Internet`**. After 5 seconds the **Internet Connection Required** overlay covers the app and blocks editing. **Retry Connection** checks again; the overlay also closes by itself when the internet returns.
+- If a push fails, the unsaved edit stays pending and the app retries it (every ~`1.8 s`) until Firebase accepts it. A newer edit replaces the pending one.
 
 ---
 

@@ -2108,3 +2108,4 @@ button { cursor: pointer; }
 @media print {
   .live-ist-pill, .sunday-pill, .live-today-pill, .jump-today-btn, .today-chip, .now-chip { display: none !important; }
 }
+\n\n.rg-day.sat-even-week {\n  display: none;\n}

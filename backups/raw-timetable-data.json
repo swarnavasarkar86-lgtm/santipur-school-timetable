@@ -23,7 +23,7 @@
     },
     {
       "id": "zero",
-      "label": "Zero",
+      "label": "Zero Period",
       "start": "08:50",
       "end": "09:00",
       "teaching": false,
@@ -31,7 +31,7 @@
     },
     {
       "id": "p1",
-      "label": "P1",
+      "label": "1",
       "start": "09:00",
       "end": "09:40",
       "teaching": true,
@@ -39,7 +39,7 @@
     },
     {
       "id": "p2",
-      "label": "P2",
+      "label": "2",
       "start": "09:40",
       "end": "10:20",
       "teaching": true,
@@ -47,7 +47,7 @@
     },
     {
       "id": "p3",
-      "label": "P3",
+      "label": "3",
       "start": "10:20",
       "end": "11:00",
       "teaching": true,
@@ -55,7 +55,7 @@
     },
     {
       "id": "recess",
-      "label": "Recess",
+      "label": "RECESS",
       "start": "11:00",
       "end": "11:30",
       "teaching": false,
@@ -63,7 +63,7 @@
     },
     {
       "id": "p4",
-      "label": "P4",
+      "label": "4",
       "start": "11:30",
       "end": "12:10",
       "teaching": true,
@@ -71,7 +71,7 @@
     },
     {
       "id": "p5",
-      "label": "P5",
+      "label": "5",
       "start": "12:10",
       "end": "12:50",
       "teaching": true,
@@ -79,7 +79,7 @@
     },
     {
       "id": "p6",
-      "label": "P6",
+      "label": "6",
       "start": "12:50",
       "end": "13:30",
       "teaching": true,
@@ -87,7 +87,7 @@
     },
     {
       "id": "p7",
-      "label": "P7",
+      "label": "7",
       "start": "13:30",
       "end": "14:10",
       "teaching": true,
@@ -121,7 +121,7 @@
     },
     {
       "id": "p1",
-      "label": "P1",
+      "label": "1",
       "start": "11:00",
       "end": "11:40",
       "teaching": true,
@@ -129,7 +129,7 @@
     },
     {
       "id": "p2",
-      "label": "P2",
+      "label": "2",
       "start": "11:40",
       "end": "12:20",
       "teaching": true,
@@ -137,7 +137,7 @@
     },
     {
       "id": "p3",
-      "label": "P3",
+      "label": "3",
       "start": "12:20",
       "end": "13:00",
       "teaching": true,
@@ -145,7 +145,7 @@
     },
     {
       "id": "p4",
-      "label": "P4",
+      "label": "4",
       "start": "13:00",
       "end": "13:40",
       "teaching": true,
@@ -195,7 +195,8 @@
     "SD": "ds_beng",
     "DS": "ds_debojyoti",
     "DD.H": "debjani_dewanjee",
-    "D.DEWANJEE": "debjani_dewanjee"
+    "D.DEWANJEE": "debjani_dewanjee",
+    "AP": "aparabita_mukherjee"
   },
   "teachers": {
     "soudio_indra": {
@@ -208,7 +209,7 @@
       "name": "Mousumi Paul"
     },
     "aindrila_basu": {
-      "name": "Ayendrila Basu"
+      "name": "Aparna Basak"
     },
     "modhusudan_karmakar": {
       "name": "Modhusudan Karmakar"
@@ -265,7 +266,7 @@
       "name": "Bishwanath Saha"
     },
     "r_roy": {
-      "name": "R. Roy"
+      "name": "Rimpa Roy"
     },
     "i_gupta": {
       "name": "Isha Gupta"
@@ -277,13 +278,13 @@
       "name": "Sanghita"
     },
     "principal": {
-      "name": "Principal"
+      "name": "Riya Banerjee"
     },
     "s_biswas": {
       "name": "S. Biswas"
     },
     "rp": {
-      "name": "R.P."
+      "name": "Rittik Parui"
     },
     "ds_debojyoti": {
       "name": "Debojyoti Sadhukhan"
@@ -293,6 +294,12 @@
     },
     "debjani_dewanjee": {
       "name": "Debjani Dewanjee"
+    },
+    "aparabita_mukherjee": {
+      "name": "Aparabita Mukherjee"
+    },
+    "paramita": {
+      "name": "Paramita"
     }
   },
   "classMeta": [
@@ -442,11 +449,14 @@
         "p5": {
           "subject": "DDMR",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
-          "subject": "WE",
-          "code": "SG"
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Thu": {
@@ -481,28 +491,30 @@
           "code": "SI"
         },
         "p2": {
-          "subject": "GK",
-          "code": "SS"
+          "subject": "WE",
+          "code": "SG",
+          "span": 2
         },
         "p3": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "WE",
+          "code": "SG",
+          "covered": true
         },
         "p4": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "GK",
+          "code": "SS"
         },
         "p5": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Sat": {
@@ -527,7 +539,7 @@
           "blank": true
         }
       },
-      "note": "Saturday routine not present in source document — verify and enter via Paste/Edit Routines. Wed P5/P6 and Fri P3-P6 (DDMR/WE/HAPPY HOURS) placements are a best-effort reconstruction from out-of-sequence text in the source PDF — verify."
+      "note": "Saturday routine not present in source PDF (Classes I-II have no Saturday row). Wed/Fri verified against source PDF: Wed P5-P6 DDMR, Fri P2-P3 WE, Fri P4 GK, Fri P5-P6 HAPPY HOURS (merged cells span both periods in the PDF)."
     },
     "I-Samya": {
       "homeroom": "sanchita_goswami",
@@ -603,11 +615,14 @@
         "p5": {
           "subject": "DDMR",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
-          "subject": "WE",
-          "code": "DK"
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Thu": {
@@ -642,28 +657,30 @@
           "code": "SG"
         },
         "p2": {
-          "subject": "BENG",
-          "code": "SG"
+          "subject": "WE",
+          "code": "DK",
+          "span": 2
         },
         "p3": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "WE",
+          "code": "DK",
+          "covered": true
         },
         "p4": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "BENG",
+          "code": "SG"
         },
         "p5": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Sat": {
@@ -688,7 +705,7 @@
           "blank": true
         }
       },
-      "note": "Saturday routine not present in source document — verify. Wed P5/P6 and Fri P3-P6 placements reconstructed from out-of-sequence source text — verify."
+      "note": "Saturday routine not present in source PDF (Classes I-II have no Saturday row). Wed/Fri verified against source PDF: Wed P5-P6 DDMR, Fri P2-P3 WE, Fri P4 BENG, Fri P5-P6 HAPPY HOURS (merged cells span both periods in the PDF)."
     },
     "II-Maitree": {
       "homeroom": "mousumi_paul",
@@ -1104,14 +1121,16 @@
           "code": "SUTAPA MA'AM"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1168,22 +1187,24 @@
           "code": "PJ"
         },
         "p4": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "AE",
           "code": "DK"
         },
-        "p5": {
+        "p7": {
           "subject": "BENG Text",
           "code": "SUTAPA MA'AM"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1209,7 +1230,7 @@
           "code": "AS"
         }
       },
-      "note": "Wed/Fri P6-P7 blank (short day) per source. Saturday 'Club Activity'/DDMR noted in source below the grid but not placed to a specific period — verify."
+      "note": "Wed/Fri/Saturday verified against source PDF: Wed P6-P7 CLUB ACTIVITY (merged), Fri P4-P5 DDMR (merged), Fri P6 AE, Fri P7 BENG Text SUTAPA MA'AM."
     },
     "III-Samya": {
       "homeroom": "as",
@@ -1305,14 +1326,16 @@
           "code": "PJ"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1369,22 +1392,24 @@
           "code": "MK"
         },
         "p4": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "COMP",
           "code": "RM"
         },
-        "p5": {
+        "p7": {
           "subject": "ENG Work Book",
           "code": "PJ"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1506,14 +1531,16 @@
           "code": "PRATIMA MA'AM"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1570,22 +1597,24 @@
           "code": "RN"
         },
         "p4": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "ENG",
           "code": "MG"
         },
-        "p5": {
+        "p7": {
           "subject": "WE",
           "code": "SG"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1707,14 +1736,16 @@
           "code": "RN"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1771,22 +1802,24 @@
           "code": "PRATIMA MA'AM"
         },
         "p4": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "MATH",
           "code": "RN"
         },
-        "p5": {
+        "p7": {
           "subject": "HINDI",
           "code": "DD.H"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1908,14 +1941,16 @@
           "code": "DD.H"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1972,22 +2007,24 @@
           "code": "B.SAHA"
         },
         "p4": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "EVS",
           "code": "DC"
         },
-        "p5": {
+        "p7": {
           "subject": "ENG",
           "code": "MG"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2109,14 +2146,16 @@
           "code": "SDS"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2181,14 +2220,16 @@
           "code": "SS"
         },
         "p6": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2204,6 +2245,18 @@
         "p2": {
           "subject": "AE",
           "code": "DK"
+        },
+        "p3": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p4": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "note": "Homeroom teacher is 'Debojyoti Sadhukhan' per source header, but the subject code 'DS' used across the grid (ENG/HIST) is bucketed as ds_other (unresolved) per the spec's own flagged ambiguity, NOT auto-matched to the homeroom name. Verify and merge manually."
@@ -2302,14 +2355,16 @@
           "code": "PRINCIPAL"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2354,7 +2409,7 @@
       },
       "Fri": {
         "p1": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "SD"
         },
         "p2": {
@@ -2374,14 +2429,16 @@
           "code": "D.DAS"
         },
         "p6": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2391,12 +2448,24 @@
       },
       "Sat": {
         "p1": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "SD"
         },
         "p2": {
           "subject": "HIST",
           "code": "DS"
+        },
+        "p3": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p4": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "note": "Homeroom teacher Sutapa Das teaches 'SD' (Bengali) here — mapped to ds_beng. The separate code 'DS' (English/History in this same class) is bucketed as ds_other per the spec's flagged ambiguity — these are kept as TWO different teacher IDs to avoid false double-booking. Verify in Alias Manager."
@@ -2479,7 +2548,7 @@
           "code": "RN"
         },
         "p2": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "B.SAHA"
         },
         "p3": {
@@ -2495,14 +2564,16 @@
           "code": "DK"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2551,7 +2622,7 @@
           "code": "RN"
         },
         "p2": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "B.SAHA"
         },
         "p3": {
@@ -2567,14 +2638,16 @@
           "code": "DD.H"
         },
         "p6": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2590,6 +2663,18 @@
         "p2": {
           "subject": "P.SC",
           "code": "AB"
+        },
+        "p3": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p4": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "note": "'HIST/DS' here bucketed as ds_other (unresolved), consistent with other classes."
@@ -2688,14 +2773,16 @@
           "code": "I.GUPTA"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2782,6 +2869,16 @@
         "p2": {
           "subject": "BENG",
           "code": "SANGHITA MA'AM"
+        },
+        "p3": {
+          "subject": "KAUSHAL BIKASH",
+          "code": "DK",
+          "span": 2
+        },
+        "p4": {
+          "subject": "KAUSHAL BIKASH",
+          "code": "DK",
+          "covered": true
         }
       },
       "note": "'Sanghita Ma'am' kept as a separate identity from Sanchita Goswami (SG) despite similar sound — verify these are not the same person."

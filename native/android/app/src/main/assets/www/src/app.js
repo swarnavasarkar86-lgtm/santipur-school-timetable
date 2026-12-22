@@ -37,7 +37,7 @@ const RAW = {
     },
     {
       "id": "zero",
-      "label": "Zero",
+      "label": "Zero Period",
       "start": "08:50",
       "end": "09:00",
       "teaching": false,
@@ -45,7 +45,7 @@ const RAW = {
     },
     {
       "id": "p1",
-      "label": "P1",
+      "label": "1",
       "start": "09:00",
       "end": "09:40",
       "teaching": true,
@@ -53,7 +53,7 @@ const RAW = {
     },
     {
       "id": "p2",
-      "label": "P2",
+      "label": "2",
       "start": "09:40",
       "end": "10:20",
       "teaching": true,
@@ -61,7 +61,7 @@ const RAW = {
     },
     {
       "id": "p3",
-      "label": "P3",
+      "label": "3",
       "start": "10:20",
       "end": "11:00",
       "teaching": true,
@@ -69,7 +69,7 @@ const RAW = {
     },
     {
       "id": "recess",
-      "label": "Recess",
+      "label": "RECESS",
       "start": "11:00",
       "end": "11:30",
       "teaching": false,
@@ -77,7 +77,7 @@ const RAW = {
     },
     {
       "id": "p4",
-      "label": "P4",
+      "label": "4",
       "start": "11:30",
       "end": "12:10",
       "teaching": true,
@@ -85,7 +85,7 @@ const RAW = {
     },
     {
       "id": "p5",
-      "label": "P5",
+      "label": "5",
       "start": "12:10",
       "end": "12:50",
       "teaching": true,
@@ -93,7 +93,7 @@ const RAW = {
     },
     {
       "id": "p6",
-      "label": "P6",
+      "label": "6",
       "start": "12:50",
       "end": "13:30",
       "teaching": true,
@@ -101,7 +101,7 @@ const RAW = {
     },
     {
       "id": "p7",
-      "label": "P7",
+      "label": "7",
       "start": "13:30",
       "end": "14:10",
       "teaching": true,
@@ -135,7 +135,7 @@ const RAW = {
     },
     {
       "id": "p1",
-      "label": "P1",
+      "label": "1",
       "start": "11:00",
       "end": "11:40",
       "teaching": true,
@@ -143,7 +143,7 @@ const RAW = {
     },
     {
       "id": "p2",
-      "label": "P2",
+      "label": "2",
       "start": "11:40",
       "end": "12:20",
       "teaching": true,
@@ -151,7 +151,7 @@ const RAW = {
     },
     {
       "id": "p3",
-      "label": "P3",
+      "label": "3",
       "start": "12:20",
       "end": "13:00",
       "teaching": true,
@@ -159,7 +159,7 @@ const RAW = {
     },
     {
       "id": "p4",
-      "label": "P4",
+      "label": "4",
       "start": "13:00",
       "end": "13:40",
       "teaching": true,
@@ -209,7 +209,8 @@ const RAW = {
     "SD": "ds_beng",
     "DS": "ds_debojyoti",
     "DD.H": "debjani_dewanjee",
-    "D.DEWANJEE": "debjani_dewanjee"
+    "D.DEWANJEE": "debjani_dewanjee",
+    "AP": "aparabita_mukherjee"
   },
   "teachers": {
     "soudio_indra": {
@@ -222,7 +223,7 @@ const RAW = {
       "name": "Mousumi Paul"
     },
     "aindrila_basu": {
-      "name": "Ayendrila Basu"
+      "name": "Aparna Basak"
     },
     "modhusudan_karmakar": {
       "name": "Modhusudan Karmakar"
@@ -279,7 +280,7 @@ const RAW = {
       "name": "Bishwanath Saha"
     },
     "r_roy": {
-      "name": "R. Roy"
+      "name": "Rimpa Roy"
     },
     "i_gupta": {
       "name": "Isha Gupta"
@@ -291,13 +292,13 @@ const RAW = {
       "name": "Sanghita"
     },
     "principal": {
-      "name": "Principal"
+      "name": "Riya Banerjee"
     },
     "s_biswas": {
       "name": "S. Biswas"
     },
     "rp": {
-      "name": "R.P."
+      "name": "Rittik Parui"
     },
     "ds_debojyoti": {
       "name": "Debojyoti Sadhukhan"
@@ -307,6 +308,12 @@ const RAW = {
     },
     "debjani_dewanjee": {
       "name": "Debjani Dewanjee"
+    },
+    "aparabita_mukherjee": {
+      "name": "Aparabita Mukherjee"
+    },
+    "paramita": {
+      "name": "Paramita"
     }
   },
   "classMeta": [
@@ -456,11 +463,14 @@ const RAW = {
         "p5": {
           "subject": "DDMR",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
-          "subject": "WE",
-          "code": "SG"
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Thu": {
@@ -495,28 +505,30 @@ const RAW = {
           "code": "SI"
         },
         "p2": {
-          "subject": "GK",
-          "code": "SS"
+          "subject": "WE",
+          "code": "SG",
+          "span": 2
         },
         "p3": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "WE",
+          "code": "SG",
+          "covered": true
         },
         "p4": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "GK",
+          "code": "SS"
         },
         "p5": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Sat": {
@@ -541,7 +553,7 @@ const RAW = {
           "blank": true
         }
       },
-      "note": "Saturday routine not present in source document — verify and enter via Paste/Edit Routines. Wed P5/P6 and Fri P3-P6 (DDMR/WE/HAPPY HOURS) placements are a best-effort reconstruction from out-of-sequence text in the source PDF — verify."
+      "note": "Saturday routine not present in source PDF (Classes I-II have no Saturday row). Wed/Fri verified against source PDF: Wed P5-P6 DDMR, Fri P2-P3 WE, Fri P4 GK, Fri P5-P6 HAPPY HOURS (merged cells span both periods in the PDF)."
     },
     "I-Samya": {
       "homeroom": "sanchita_goswami",
@@ -617,11 +629,14 @@ const RAW = {
         "p5": {
           "subject": "DDMR",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
-          "subject": "WE",
-          "code": "DK"
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Thu": {
@@ -656,28 +671,30 @@ const RAW = {
           "code": "SG"
         },
         "p2": {
-          "subject": "BENG",
-          "code": "SG"
+          "subject": "WE",
+          "code": "DK",
+          "span": 2
         },
         "p3": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "WE",
+          "code": "DK",
+          "covered": true
         },
         "p4": {
-          "subject": "HAPPY HOURS",
-          "code": null,
-          "noncoverable": true
+          "subject": "BENG",
+          "code": "SG"
         },
         "p5": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "span": 2
         },
         "p6": {
           "subject": "HAPPY HOURS",
           "code": null,
-          "noncoverable": true
+          "noncoverable": true,
+          "covered": true
         }
       },
       "Sat": {
@@ -702,7 +719,7 @@ const RAW = {
           "blank": true
         }
       },
-      "note": "Saturday routine not present in source document — verify. Wed P5/P6 and Fri P3-P6 placements reconstructed from out-of-sequence source text — verify."
+      "note": "Saturday routine not present in source PDF (Classes I-II have no Saturday row). Wed/Fri verified against source PDF: Wed P5-P6 DDMR, Fri P2-P3 WE, Fri P4 BENG, Fri P5-P6 HAPPY HOURS (merged cells span both periods in the PDF)."
     },
     "II-Maitree": {
       "homeroom": "mousumi_paul",
@@ -1118,14 +1135,16 @@ const RAW = {
           "code": "SUTAPA MA'AM"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1182,22 +1201,24 @@ const RAW = {
           "code": "PJ"
         },
         "p4": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "AE",
           "code": "DK"
         },
-        "p5": {
+        "p7": {
           "subject": "BENG Text",
           "code": "SUTAPA MA'AM"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1223,7 +1244,7 @@ const RAW = {
           "code": "AS"
         }
       },
-      "note": "Wed/Fri P6-P7 blank (short day) per source. Saturday 'Club Activity'/DDMR noted in source below the grid but not placed to a specific period — verify."
+      "note": "Wed/Fri/Saturday verified against source PDF: Wed P6-P7 CLUB ACTIVITY (merged), Fri P4-P5 DDMR (merged), Fri P6 AE, Fri P7 BENG Text SUTAPA MA'AM."
     },
     "III-Samya": {
       "homeroom": "as",
@@ -1319,14 +1340,16 @@ const RAW = {
           "code": "PJ"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1383,22 +1406,24 @@ const RAW = {
           "code": "MK"
         },
         "p4": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "COMP",
           "code": "RM"
         },
-        "p5": {
+        "p7": {
           "subject": "ENG Work Book",
           "code": "PJ"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1520,14 +1545,16 @@ const RAW = {
           "code": "PRATIMA MA'AM"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1584,22 +1611,24 @@ const RAW = {
           "code": "RN"
         },
         "p4": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "ENG",
           "code": "MG"
         },
-        "p5": {
+        "p7": {
           "subject": "WE",
           "code": "SG"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1721,14 +1750,16 @@ const RAW = {
           "code": "RN"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1785,22 +1816,24 @@ const RAW = {
           "code": "PRATIMA MA'AM"
         },
         "p4": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDRM",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "MATH",
           "code": "RN"
         },
-        "p5": {
+        "p7": {
           "subject": "HINDI",
           "code": "DD.H"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1922,14 +1955,16 @@ const RAW = {
           "code": "DD.H"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -1986,22 +2021,24 @@ const RAW = {
           "code": "B.SAHA"
         },
         "p4": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p5": {
+          "subject": "DDMR",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
+        },
+        "p6": {
           "subject": "EVS",
           "code": "DC"
         },
-        "p5": {
+        "p7": {
           "subject": "ENG",
           "code": "MG"
-        },
-        "p6": {
-          "subject": null,
-          "code": null,
-          "blank": true
-        },
-        "p7": {
-          "subject": null,
-          "code": null,
-          "blank": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2123,14 +2160,16 @@ const RAW = {
           "code": "SDS"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2195,14 +2234,16 @@ const RAW = {
           "code": "SS"
         },
         "p6": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2218,6 +2259,18 @@ const RAW = {
         "p2": {
           "subject": "AE",
           "code": "DK"
+        },
+        "p3": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p4": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "note": "Homeroom teacher is 'Debojyoti Sadhukhan' per source header, but the subject code 'DS' used across the grid (ENG/HIST) is bucketed as ds_other (unresolved) per the spec's own flagged ambiguity, NOT auto-matched to the homeroom name. Verify and merge manually."
@@ -2316,14 +2369,16 @@ const RAW = {
           "code": "PRINCIPAL"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2368,7 +2423,7 @@ const RAW = {
       },
       "Fri": {
         "p1": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "SD"
         },
         "p2": {
@@ -2388,14 +2443,16 @@ const RAW = {
           "code": "D.DAS"
         },
         "p6": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2405,12 +2462,24 @@ const RAW = {
       },
       "Sat": {
         "p1": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "SD"
         },
         "p2": {
           "subject": "HIST",
           "code": "DS"
+        },
+        "p3": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p4": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "note": "Homeroom teacher Sutapa Das teaches 'SD' (Bengali) here — mapped to ds_beng. The separate code 'DS' (English/History in this same class) is bucketed as ds_other per the spec's flagged ambiguity — these are kept as TWO different teacher IDs to avoid false double-booking. Verify in Alias Manager."
@@ -2493,7 +2562,7 @@ const RAW = {
           "code": "RN"
         },
         "p2": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "B.SAHA"
         },
         "p3": {
@@ -2509,14 +2578,16 @@ const RAW = {
           "code": "DK"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2565,7 +2636,7 @@ const RAW = {
           "code": "RN"
         },
         "p2": {
-          "subject": "BENG",
+          "subject": "BENG Sahitya Prosango",
           "code": "B.SAHA"
         },
         "p3": {
@@ -2581,14 +2652,16 @@ const RAW = {
           "code": "DD.H"
         },
         "p6": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "DDMR",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2604,6 +2677,18 @@ const RAW = {
         "p2": {
           "subject": "P.SC",
           "code": "AB"
+        },
+        "p3": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "span": 2
+        },
+        "p4": {
+          "subject": "SKILL EDUCATION",
+          "code": null,
+          "noncoverable": true,
+          "covered": true
         }
       },
       "note": "'HIST/DS' here bucketed as ds_other (unresolved), consistent with other classes."
@@ -2702,14 +2787,16 @@ const RAW = {
           "code": "I.GUPTA"
         },
         "p6": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "span": 2
         },
         "p7": {
-          "subject": null,
+          "subject": "CLUB ACTIVITY",
           "code": null,
-          "blank": true
+          "noncoverable": true,
+          "covered": true
         },
         "ctp": {
           "subject": "CTP",
@@ -2796,6 +2883,16 @@ const RAW = {
         "p2": {
           "subject": "BENG",
           "code": "SANGHITA MA'AM"
+        },
+        "p3": {
+          "subject": "KAUSHAL BIKASH",
+          "code": "DK",
+          "span": 2
+        },
+        "p4": {
+          "subject": "KAUSHAL BIKASH",
+          "code": "DK",
+          "covered": true
         }
       },
       "note": "'Sanghita Ma'am' kept as a separate identity from Sanchita Goswami (SG) despite similar sound — verify these are not the same person."
@@ -3010,7 +3107,7 @@ const UPDATED_NAMES = {
   b_sardar: "Bishwanath Sardar",
   d_das: "Dipa Das",
   debjani_dewanjee: "Debjani Dewanjee",
-  aindrila_basu: "Ayendrila Basu",
+  aindrila_basu: "Aparna Basak",
   t_paul: "Tania Paul",
   b_saha: "Bishwanath Saha",
   dc: "Dipannita Chakrabarty",
@@ -3022,7 +3119,14 @@ const UPDATED_NAMES = {
   ss: "Subhadeep Shina",
   pratima_maam: "Pratima",
   sanghita_maam: "Sanghita",
-  ds_beng: "Sutapa Das"
+  ds_beng: "Sutapa Das",
+  rp: "Rittik Parui",
+  r_roy: "Rimpa Roy",
+  principal: "Riya Banerjee",
+  soumya_ghosh: "Soumya Ghosh",
+  mousumi_paul: "Mousumi Paul",
+  aparabita_mukherjee: "Aparabita Mukherjee",
+  paramita: "Paramita"
 };
 
 function stripSalutations(str){
@@ -3053,6 +3157,14 @@ const WING = {"I":"primary","II":"primary","III":"primary","IV":"primary","V":"p
 function wingOfClass(classKey){
   const base = classKey.split("-")[0];
   return WING[base] || "middle";
+}
+
+function isOddWeek(){
+  // Returns true if the current week of the month is odd (1, 3, 5)
+  const d = new Date();
+  const dom = d.getDate(); // day of month (1-31)
+  const weekNum = Math.ceil(dom / 7); // 1, 2, 3, 4, or 5
+  return weekNum % 2 === 1;
 }
 
 /* ---------------- State (spstt_state_v1 with silent migration) ---------------- */
@@ -3086,6 +3198,13 @@ function freshState(){
 function migrateTeacherIdentities(){
   // Apply updated names & strip all salutations even on existing localStorage/cloud states
   STATE.aliases = Object.assign({}, STATE.aliases || {}, {
+    AB: "aindrila_basu",
+    "A.B.": "aindrila_basu",
+    "R.ROY": "r_roy",
+    "R ROY": "r_roy",
+    PRINCIPAL: "principal",
+    "R.P.": "rp",
+    AP: "aparabita_mukherjee",
     DS: "ds_debojyoti",
     SD: "ds_beng",
     DD: "debjani_dewanjee",
@@ -3165,7 +3284,37 @@ function migrateTeacherIdentities(){
       });
     }
   });
-  if(STATE.teachers.ds_other) delete STATE.teachers.ds_other;
+  ["ds_other","dippanita_chakrabarty","subhadeep_shina","aparna_basak","rimpa_roy","riya_banerjee","rittik_parui","rroy"].forEach(oldId=>{ if(STATE.teachers[oldId]) delete STATE.teachers[oldId]; });
+}
+
+// One-time schedule correction: replace Wednesday / Friday / Saturday rows with the
+// verified source-PDF schedule (CLUB ACTIVITY, DDMR/DDRM, SKILL EDUCATION, KAUSHAL BIKASH,
+// HAPPY HOURS/WE merged placements, etc.) even on existing cloud-synced devices.
+function migrateWeekendScheduleFix(){
+  if(STATE.scheduleFixWkndV1) return false;
+  let changed = false;
+  if(!STATE.routines || typeof STATE.routines !== "object"){
+    STATE.routines = JSON.parse(JSON.stringify(RAW.routines));
+    changed = true;
+  }
+  const fixDays = ["Wed", "Fri", "Sat"];
+  Object.keys(RAW.routines).forEach(ck=>{
+    const rawR = RAW.routines[ck] || {};
+    if(!STATE.routines[ck] || typeof STATE.routines[ck] !== "object"){
+      STATE.routines[ck] = {};
+      changed = true;
+    }
+    fixDays.forEach(d=>{
+      const fixed = rawR[d];
+      if(!fixed) return;
+      if(JSON.stringify(STATE.routines[ck][d] || null) !== JSON.stringify(fixed)){
+        STATE.routines[ck][d] = JSON.parse(JSON.stringify(fixed));
+        changed = true;
+      }
+    });
+  });
+  STATE.scheduleFixWkndV1 = true;
+  return changed;
 }
 
 let _lastLiveDayKey = null;
@@ -3224,6 +3373,7 @@ function loadState(){
   STATE.currentDay = live.dayKey;
   _lastLiveDayKey = live.dayKey;
   migrateTeacherIdentities();
+  migrateWeekendScheduleFix();
 }
 
 /* ---------------- Admin Password Lock (SHA-256 + sessionStorage) ----------------
@@ -3372,10 +3522,20 @@ function lockAdmin(){
 
 let _applyingRemote = false;
 let _bootSyncReady = false;
+let _lastSavedSig = "";
+let _preBootDirty = false;
 function saveState(){
   // Online-only mode: push changes directly to Firebase Cloud Sync (no offline localStorage cache).
-  // Wait for initial cloud pull to finish before pushing so fresh tabs never overwrite live data.
-  if(!_bootSyncReady || _applyingRemote) return;
+  // Compare against the last saved state so re-renders (view switches, clock ticks) do not push.
+  if(_applyingRemote){
+    _lastSavedSig = JSON.stringify(STATE);
+    return;
+  }
+  const sig = JSON.stringify(STATE);
+  if(sig === _lastSavedSig) return;
+  // Wait for the initial cloud pull before pushing so fresh tabs never overwrite live data.
+  if(!_bootSyncReady){ _preBootDirty = true; return; }
+  _lastSavedSig = sig;
   if(window.SPSSync && typeof window.SPSSync.pushState === "function"){
     window.SPSSync.pushState(STATE);
   }
@@ -3417,7 +3577,7 @@ function sortedTeacherIds(){
 /* ---------------- Period Helpers ---------------- */
 function periodsFor(day){ return day==="Sat" ? RAW.saturdayPeriods : RAW.weekdayPeriods; }
 function periodShort(day, pid){
-  const map = { assembly:"Assembly", zero:"Zero", p1:"1st", p2:"2nd", p3:"3rd", p4:"4th", p5:"5th", p6:"6th", p7:"7th", recess:"Recess", ctp:"CTP" };
+  const map = { assembly:"Assembly", zero:"Zero Period", p1:"1", p2:"2", p3:"3", p4:"4", p5:"5", p6:"6", p7:"7", recess:"RECESS", ctp:"CTP" };
   return map[pid] || pid.toUpperCase();
 }
 function to12(hhmm){
@@ -3447,9 +3607,11 @@ function resolveCell(classKey, day, pid){
   if(!r || !r[day]) return null;
   const cell = r[day][pid];
   if(!cell || cell.blank) return null;
-  if(cell.noncoverable) return { subject: cell.subject, teacherId: null, noncoverable: true };
+  const span = cell.span > 1 ? cell.span : 1;
+  const covered = !!cell.covered;
+  if(cell.noncoverable) return { subject: cell.subject, teacherId: null, noncoverable: true, span, covered };
   const teacherId = cell.teacherId || resolveCode(cell.code);
-  return { subject: cell.subject, teacherId, code: cell.code };
+  return { subject: cell.subject, teacherId, code: cell.code, span, covered };
 }
 
 /* ---------------- Primary Subject & Suggestions ---------------- */
@@ -3794,6 +3956,7 @@ function renderAll(){
   if(showGrid) renderDaysPeriodsGrid();
   if(UI.activeTab === "absent") renderAbsentDesk();
   if(UI.activeTab === "teachers") renderTeachersView();
+  saveState();
 }
 
 /* ---------------- Horizontal DAYS × PERIODS Register ---------------- */
@@ -3834,17 +3997,17 @@ function renderDaysPeriodsGrid(){
     strip.appendChild(el("span", { class: "badge-alert", text: `${wk.uncovered} Uncovered` }));
   }
 
-  // Header row: DAYS | Assembly | Zero | 1st..3rd | BREAK/RECESS | 4th..7th | CTP
+  // Header row: DAYS | Assembly | Zero Period | 1..3 | RECESS | 4..7 | CTP
   const cols = [
     { id: "assembly", label: "Assembly", time: "8:40–8:50", pm: false },
-    { id: "zero", label: "Zero", time: "8:50–9:00", pm: false },
-    { id: "p1", label: "1st", time: "9:00", pm: false },
-    { id: "p2", label: "2nd", time: "9:40", pm: false },
-    { id: "p3", label: "3rd", time: "10:20", pm: false },
-    { id: "p4", label: "4th", time: "11:30", pm: true },
-    { id: "p5", label: "5th", time: "12:10", pm: true },
-    { id: "p6", label: "6th", time: "12:50", pm: true },
-    { id: "p7", label: "7th", time: "1:30", pm: true },
+    { id: "zero", label: "Zero Period", time: "8:50–9:00", pm: false },
+    { id: "p1", label: "1", time: "9:00", pm: false },
+    { id: "p2", label: "2", time: "9:40", pm: false },
+    { id: "p3", label: "3", time: "10:20", pm: false },
+    { id: "p4", label: "4", time: "11:30", pm: true },
+    { id: "p5", label: "5", time: "12:10", pm: true },
+    { id: "p6", label: "6", time: "12:50", pm: true },
+    { id: "p7", label: "7", time: "1:30", pm: true },
     { id: "ctp", label: "CTP", time: "2:10", pm: true }
   ];
 
@@ -3861,15 +4024,21 @@ function renderDaysPeriodsGrid(){
   });
 
   // Vertical frosted BREAK / RECESS divider (Mon–Fri ONLY; no recess on Saturday)
+  // If a class has a merged Saturday activity spanning periods 3–4 (SKILL EDUCATION / KAUSHAL BIKASH),
+  // the merged cell also covers the recess column on that row, so the "NO RECESS" divider is omitted.
+  const satP3Cell = resolveCell(ck, "Sat", "p3");
+  const satSpanCrossesRecess = !!(satP3Cell && satP3Cell.span > 1);
   grid.appendChild(el("div", { class: "rg-break", title: "Recess Break: 11:00–11:30 AM (Mon–Fri only)" }, [
-    el("span", { class: "rg-break-text", text: "BREAK / RECESS" }),
+    el("span", { class: "rg-break-text", text: "RECESS" }),
     el("span", { class: "rg-break-time", text: "11:00–11:30" })
   ]));
-  grid.appendChild(el("div", {
-    class: "rg-break-sat",
-    style: "grid-column:7;grid-row:7;",
-    title: "No Recess on Saturday (Short Day)"
-  }, [el("span", { class: "rg-break-sat-txt", text: "NO RECESS" })]));
+  if(!satSpanCrossesRecess){
+    grid.appendChild(el("div", {
+      class: "rg-break-sat",
+      style: "grid-column:7;grid-row:7;",
+      title: "No Recess on Saturday (Short Day)"
+    }, [el("span", { class: "rg-break-sat-txt", text: "NO RECESS" })]));
+  }
 
   // Rows: MONDAY..SATURDAY
   RAW.days.forEach((d, rIdx)=>{
@@ -3877,14 +4046,22 @@ function renderDaysPeriodsGrid(){
     const isSat = d === "Sat";
     const isTodayRow = !live.isSunday && d === live.dayKey;
     const satPeriods = isSat ? RAW.saturdayPeriods : null;
-    grid.appendChild(el("div", { class: "rg-day" + (isSat ? " is-sat" : "") + (isTodayRow ? " is-today" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
+    // Classes III-V (primary wing) have Saturday only on odd weeks of the month
+    const isClass3to5 = wingOfClass(ck) === "primary" && ["III","IV","V"].includes(ck.split("-")[0]);
+    const isOdd = isOddWeek();
+    const satEvenWeek = isClass3to5 && !isOdd; // true when should show blank for III-V on even weeks
+    const colPosition = idx => idx < 5 ? idx + 2 : idx + 3;
+    let spanSkip = 0;
+    grid.appendChild(el("div", { class: "rg-day" + (isSat ? " is-sat" : "") + (isTodayRow ? " is-today" : "") + (satEvenWeek && isSat ? " sat-even-week" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
       el("span", { text: DAY_FULL[d].toUpperCase() }),
       isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : null
     ]));
 
     cols.forEach((c, cIdx)=>{
-      const colPos = cIdx < 5 ? cIdx + 2 : cIdx + 3;
-      const posStyle = `grid-column:${colPos};grid-row:${rowPos};`;
+      // Covered by a merged cell from an earlier period
+      if(spanSkip > 0){ spanSkip--; return; }
+      const colPos = colPosition(cIdx);
+      let posStyle = `grid-column:${colPos};grid-row:${rowPos};`;
       const isNowCell = isTodayRow && activePeriodId === c.id;
       const nowCls = isNowCell ? " is-current-period" : "";
       const nowBadge = isNowCell ? el("span", { class: "now-chip", text: "NOW" }) : null;
@@ -3911,11 +4088,26 @@ function renderDaysPeriodsGrid(){
         return;
       }
 
-      // Saturday shorter schedule: only p1..p4 exist
+      // Saturday shorter schedule: only p1..p4 exist by default
       if(isSat && (c.id === "p5" || c.id === "p6" || c.id === "p7" || c.id === "ctp")){
-        grid.appendChild(el("div", { class: "rg-cell pm muted", style: posStyle }, [
-          el("span", { text: "—" })
-        ]));
+        if(satEvenWeek){
+          // Even week for classes III-V: show blank
+          grid.appendChild(el("div", { class: "rg-cell pm muted", style: posStyle }, [
+            el("span", { text: "—" })
+          ]));
+        } else {
+          // Odd week or not class III-V: show actual period content
+          const cell = resolveCell(ck, d, c.id);
+          if(!cell || cell.blank){
+            grid.appendChild(el("div", { class: "rg-cell pm muted", style: posStyle }, [
+              el("span", { text: "—" })
+            ]));
+          } else {
+            grid.appendChild(el("div", { class: "rg-cell pm muted", style: posStyle }, [
+              el("span", { text: cell.subject || "—" })
+            ]));
+          }
+        }
         return;
       }
 
@@ -3928,6 +4120,12 @@ function renderDaysPeriodsGrid(){
       }
 
       const cell = resolveCell(ck, d, c.id);
+      if(cell && cell.span > 1){
+        const endIdx = Math.min(cols.length - 1, cIdx + cell.span - 1);
+        const gridSpan = colPosition(endIdx) - colPos + 1;
+        posStyle = `grid-column:${colPos} / span ${gridSpan};grid-row:${rowPos};`;
+        spanSkip = cell.span - 1;
+      }
       const satP = isSat ? satPeriods.find(x=>x.id===c.id) : null;
       const satTimeHint = satP ? `${to12(satP.start)}–${to12(satP.end)}` : null;
 
@@ -4045,6 +4243,27 @@ function renderAbsentDesk(){
 
   // Absence mode toggle + partial selectors
   $$("#absenceModeToggle .seg-btn").forEach(b=> b.classList.toggle("active", b.dataset.mode === UI.absenceMode));
+  // Manual assign: allow marking any teacher as absent for the day
+  const manualAssignBtn = el("button", {
+    type: "button",
+    class: "cta-secondary",
+    text: "Manual Assign",
+    onclick: () => {
+      const teacherPrompt = prompt("Enter teacher name or ID to mark as absent:");
+      if(teacherPrompt && teacherPrompt.trim()){
+        const tid = teacherPrompt.trim();
+        // Check if teacher exists in STATE.teachers
+        if(STATE.teachers[tid] || RAW.teachers[tid]){
+          toggleTeacherAbsence(tid);
+          showToast(`${teacherName(tid)} marked as absent`);
+          renderAbsentDesk();
+        } else {
+          showToast("Teacher not found in database");
+        }
+      }
+    }
+  });
+  $("#clearAbsentBtn").after(manualAssignBtn);
   const pb = $("#partialBar");
   pb.classList.toggle("hidden", UI.absenceMode !== "partial");
   const coverable = periodsFor(day).filter(p=>p.coverable);
@@ -4113,7 +4332,8 @@ function renderAbsentDesk(){
       onclick: () => toggleTeacherAbsence(tid)
     });
     card.appendChild(el("div", { class: "t-card-name", text: name }));
-    card.appendChild(el("div", { class: "t-card-subj", text: subj }));
+    // Subject no longer shown separately; name contains the full given name
+    // (salutations stripped by stripSalutations UPDATED_NAMES mappings)
     const st = el("div", { class: "t-card-status" });
     if(isAbs){
       st.appendChild(el("span", { class: "pill-absent", text: "ABSENT" }));
@@ -4146,7 +4366,7 @@ function renderAbsentDesk(){
       const item = el("div", { class: "aff-item" + (cov ? "" : " uncov") });
       item.appendChild(el("div", { style: "min-width:0;" }, [
         el("div", { class: "c-subj", text: `${classLabel(s.classKey)} • ${periodShort(day, s.pid)} — ${s.subject}` }),
-        el("div", { class: "c-teacher", text: `${teacherName(s.teacherId)} (Absent) → ${cov ? "Cover: " + teacherName(cov.teacherId) : "Ask Office"}` })
+        el("div", { class: "c-teacher", text: `${teacherName(s.teacherId)} (Absent)${cov ? " Cover: " + teacherName(cov.teacherId) : ""}` })
       ]));
       const btn = el("button", {
         type: "button",
@@ -4196,50 +4416,19 @@ function renderTeachersView(){
   sel.value = UI.selectedTeacher;
   const tid = UI.selectedTeacher;
 
-  const dp = $("#teacherDayPills");
-  dp.innerHTML = "";
-  RAW.days.forEach(d=>{
-    dp.appendChild(el("button", {
-      type: "button",
-      class: "day-pill" + (d === STATE.currentDay ? " active" : ""),
-      text: d,
-      onclick: () => { STATE.currentDay = d; renderAll(); }
-    }));
-  });
-
-  // Count weekly classes & today's free/cover counts
-  let weeklyLoad = 0;
-  RAW.days.forEach(d=>{
-    periodsFor(d).forEach(p=>{
-      if(!p.coverable) return;
-      if(teacherBusyInRegular(d, p.id, tid)) weeklyLoad++;
-    });
-  });
-  const freeToday = freePeriodsOn(STATE.currentDay, tid);
-  const coversToday = loadCountToday(STATE.currentDay, tid);
-
-  const stats = $("#teacherStatPills");
-  stats.innerHTML = "";
-  stats.appendChild(el("span", { class: "stat-pill", text: `Subject: ${primarySubjectOf(tid)}` }));
-  stats.appendChild(el("span", { class: "stat-pill", text: `Weekly Periods: ${weeklyLoad}` }));
-  stats.appendChild(el("span", { class: "stat-pill", text: `Free on ${STATE.currentDay}: ${freeToday.length ? freeToday.join(", ") : "None"}` }));
-  if(coversToday > 0){
-    stats.appendChild(el("span", { class: "stat-pill", text: `Covers (${STATE.currentDay}): ${coversToday}` }));
-  }
-
   // Render horizontal Mon–Sat register for selected teacher
   const grid = $("#teacherRegisterGrid");
   grid.innerHTML = "";
   const cols = [
     { id: "assembly", label: "Assembly", time: "8:40–8:50", pm: false },
-    { id: "zero", label: "Zero", time: "8:50–9:00", pm: false },
-    { id: "p1", label: "1st", time: "9:00", pm: false },
-    { id: "p2", label: "2nd", time: "9:40", pm: false },
-    { id: "p3", label: "3rd", time: "10:20", pm: false },
-    { id: "p4", label: "4th", time: "11:30", pm: true },
-    { id: "p5", label: "5th", time: "12:10", pm: true },
-    { id: "p6", label: "6th", time: "12:50", pm: true },
-    { id: "p7", label: "7th", time: "1:30", pm: true },
+    { id: "zero", label: "Zero Period", time: "8:50–9:00", pm: false },
+    { id: "p1", label: "1", time: "9:00", pm: false },
+    { id: "p2", label: "2", time: "9:40", pm: false },
+    { id: "p3", label: "3", time: "10:20", pm: false },
+    { id: "p4", label: "4", time: "11:30", pm: true },
+    { id: "p5", label: "5", time: "12:10", pm: true },
+    { id: "p6", label: "6", time: "12:50", pm: true },
+    { id: "p7", label: "7", time: "1:30", pm: true },
     { id: "ctp", label: "CTP", time: "2:10", pm: true }
   ];
   grid.appendChild(el("div", { class: "rg-head", style: "grid-column:1;grid-row:1;" }, [el("span", { class: "rg-head-label", text: "DAYS" })]));
@@ -4251,7 +4440,7 @@ function renderTeachersView(){
     ]));
   });
   grid.appendChild(el("div", { class: "rg-break", title: "Recess Break: 11:00–11:30 AM (Mon–Fri only)" }, [
-    el("span", { class: "rg-break-text", text: "BREAK / RECESS" }),
+    el("span", { class: "rg-break-text", text: "RECESS" }),
     el("span", { class: "rg-break-time", text: "11:00–11:30" })
   ]));
   grid.appendChild(el("div", {
@@ -4276,7 +4465,7 @@ function renderTeachersView(){
         ]));
         return;
       }
-      if(c.id === "assembly" || (isSat && (c.id === "p5" || c.id === "p6" || c.id === "p7" || c.id === "ctp")) || c.id === "ctp"){
+if(c.id === "assembly" || (isSat && (c.id === "p5" || c.id === "p6" || c.id === "p7" || c.id === "ctp")) || c.id === "ctp"){
         grid.appendChild(el("div", { class: "rg-cell muted" + (c.pm ? " pm" : ""), style: posStyle }, [
           el("span", { text: (!isSat && c.id === "ctp") ? "CTP" : "—" })
         ]));
@@ -4338,7 +4527,7 @@ function openEditCellPopover(anchor, ck, day, pid, cell){
   pop.appendChild(el("div", { class: "pop-head" }, [
     el("div", {}, [
       el("div", { class: "pop-title", text: `Edit ${classLabel(ck)} • ${DAY_FULL[day]} ${periodShort(day, pid)}` }),
-      el("div", { class: "pop-sub", text: "Saves immediately to this browser" })
+                  el("div", { class: "pop-sub", text: "Saves straight to the live cloud timetable" })
     ]),
     el("button", { type: "button", class: "pop-close", text: "×", onclick: closePopover })
   ]));
@@ -4525,15 +4714,15 @@ function buildPrintSheet(){
 
   const cols = [
     { id:"assembly", label:"Assembly", time:"8:40–8:50" },
-    { id:"zero", label:"Zero", time:"8:50–9:00" },
-    { id:"p1", label:"1st", time:"9:00–9:40" },
-    { id:"p2", label:"2nd", time:"9:40–10:20" },
-    { id:"p3", label:"3rd", time:"10:20–11:00" },
-    { id:"__break__", label:"BREAK", time:"11:00–11:30" },
-    { id:"p4", label:"4th", time:"11:30–12:10" },
-    { id:"p5", label:"5th", time:"12:10–12:50" },
-    { id:"p6", label:"6th", time:"12:50–1:30" },
-    { id:"p7", label:"7th", time:"1:30–2:10" },
+    { id:"zero", label:"Zero Period", time:"8:50–9:00" },
+    { id:"p1", label:"1", time:"9:00–9:40" },
+    { id:"p2", label:"2", time:"9:40–10:20" },
+    { id:"p3", label:"3", time:"10:20–11:00" },
+    { id:"__break__", label:"RECESS", time:"11:00–11:30" },
+    { id:"p4", label:"4", time:"11:30–12:10" },
+    { id:"p5", label:"5", time:"12:10–12:50" },
+    { id:"p6", label:"6", time:"12:50–1:30" },
+    { id:"p7", label:"7", time:"1:30–2:10" },
     { id:"ctp", label:"CTP", time:"2:10–2:20" }
   ];
 
@@ -4547,10 +4736,12 @@ function buildPrintSheet(){
     const tr = el("tr");
     tr.appendChild(el("td", { style: "font-weight:800;", text: DAY_FULL[d].toUpperCase() }));
     const isSat = d === "Sat";
-    cols.forEach(c=>{
+    let spanSkip = 0;
+    cols.forEach((c, cIdx)=>{
+      if(spanSkip > 0){ spanSkip--; return; }
       if(c.id === "__break__"){
         if(rIdx === 0){
-          tr.appendChild(el("td", { class: "ps-break", rowspan: "5", text: "BREAK / RECESS" }));
+          tr.appendChild(el("td", { class: "ps-break", rowspan: "5", text: "RECESS" }));
         } else if(isSat){
           tr.appendChild(el("td", { style: "font-size:8px;color:#666;font-weight:700;", text: "—" }));
         }
@@ -4562,10 +4753,26 @@ function buildPrintSheet(){
       if(c.id === "ctp"){ tr.appendChild(el("td", { text: "CTP" })); return; }
       const cell = resolveCell(ck, d, c.id);
       if(!cell){ tr.appendChild(el("td", { text: "—" })); return; }
-      if(cell.noncoverable){ tr.appendChild(el("td", { text: cell.subject })); return; }
+      // Merged PDF cells (e.g. CLUB ACTIVITY P6–P7, DDMR P4–P5, SKILL EDUCATION Sat P3–P4)
+      let colSpan = 1;
+      if(cell.span > 1){
+        let remaining = cell.span - 1;
+        let j = cIdx;
+        while(remaining > 0 && j + 1 < cols.length){
+          j++;
+          colSpan++;
+          if(cols[j].id !== "__break__") remaining--;
+        }
+        spanSkip = colSpan - 1;
+      }
+      const spanAttr = colSpan > 1 ? { colspan: String(colSpan) } : null;
+      if(cell.noncoverable){
+        tr.appendChild(el("td", Object.assign({ text: cell.subject }, spanAttr || {})));
+        return;
+      }
       const isAbs = isTeacherAbsentAtPeriod(d, cell.teacherId, c.id);
       const cov = getCover(d, ck, c.id);
-      const td = el("td");
+      const td = el("td", spanAttr);
       td.appendChild(el("div", { style: "font-weight:800;", text: cell.subject }));
       td.appendChild(el("div", { text: teacherName(cell.teacherId) + (isAbs ? " (ABSENT)" : "") }));
       if(cov) td.appendChild(el("div", { style: "font-weight:700;", text: `Cover: ${teacherName(cov.teacherId)}` }));
@@ -4887,14 +5094,24 @@ function init(){
       STATE = Object.assign(freshState(), remoteState);
       STATE.currentDay = keepDay;
       migrateTeacherIdentities();
+      const scheduleFixed = migrateWeekendScheduleFix();
       rebuildCaches();
       renderAll();
       _applyingRemote = false;
+      if(scheduleFixed){
+        // Push the corrected Wednesday / Friday / Saturday rows to the live cloud state.
+        _preBootDirty = true;
+        _lastSavedSig = "";
+        if(_bootSyncReady) saveState();
+      }
       showToast("Timetable synced from another device");
     }, {
       getState: ()=>STATE,
       onStatus: (status)=>{
-        if(status === "synced") _bootSyncReady = true;
+        if(status === "synced"){
+          _bootSyncReady = true;
+          if(_preBootDirty){ _preBootDirty = false; saveState(); }
+        }
         updateSyncUI(status);
       }
     });
