@@ -4408,20 +4408,88 @@ function toggleTeacherAbsence(tid){
 function renderTeachersView(){
   const sel = $("#teacherLookupSelect");
   const ids = sortedTeacherIds();
-  if(!sel.options.length || sel.options.length !== ids.length){
+  const prevVal = sel.value;
+  // Rebuild options cleanly whenever names or teacher count change
+  const sig = ids.map(id => `${id}:${teacherName(id)}:${primarySubjectOf(id)}`).join("|");
+  if(sel.dataset.sig !== sig){
     sel.innerHTML = "";
     ids.forEach(id=> sel.appendChild(el("option", { value: id, text: `${teacherName(id)} (${primarySubjectOf(id)})` })));
+    sel.dataset.sig = sig;
   }
-  if(!STATE.teachers[UI.selectedTeacher]) UI.selectedTeacher = ids[0];
+  if(!STATE.teachers[UI.selectedTeacher]) UI.selectedTeacher = ids[0] || prevVal;
   sel.value = UI.selectedTeacher;
   const tid = UI.selectedTeacher;
+  const tIdx = Math.max(0, ids.indexOf(tid));
+
+  const idxPill = $("#teacherIndexPill");
+  if(idxPill) idxPill.textContent = `${tIdx + 1} / ${ids.length}`;
+
+  // Gather rich weekly & today stats for selected teacher
+  const live = getLiveInfo();
+  const today = live.dayKey;
+  const activePeriodId = currentActivePeriodId(live.dayKey);
+  let weekPeriods = 0;
+  let weekFree = 0;
+  let weekCovers = 0;
+  let todayFree = 0;
+  let todayClasses = 0;
+  let todayCovers = 0;
+  let homeroomClass = null;
+
+  RAW.days.forEach(d=>{
+    const teachIds = d === "Sat" ? ["p1","p2","p3","p4"] : ["p1","p2","p3","p4","p5","p6","p7"];
+    teachIds.forEach(pid=>{
+      const isAbs = isTeacherAbsentAtPeriod(d, tid, pid);
+      const reg = regularBookingsAt(d, pid).find(b=>b.teacherId===tid);
+      const covCk = teacherCoveringElsewhere(d, pid, tid, "__none__");
+      if(reg && !homeroomClass && reg.subject === "CT") homeroomClass = reg.classKey;
+      if(reg){
+        weekPeriods++;
+        if(d === today) todayClasses++;
+      } else if(covCk){
+        weekCovers++;
+        if(d === today) todayCovers++;
+      } else if(!isAbs){
+        weekFree++;
+        if(d === today) todayFree++;
+      }
+    });
+  });
+  const isAbsToday = !!getAbsenceEntry(today, tid);
+
+  // Populate live stat pills on right side of header
+  const stats = $("#teacherStatPills");
+  if(stats){
+    stats.innerHTML = "";
+    stats.appendChild(buildLiveBadge());
+    if(isAbsToday){
+      stats.appendChild(el("span", { class: "stat-pill is-alert", text: "ABSENT Today" }));
+    }
+    if(homeroomClass){
+      stats.appendChild(el("span", {
+        class: "stat-pill is-clickable",
+        title: `Open ${classLabel(homeroomClass)} timetable`,
+        text: `CT: ${classLabel(homeroomClass)}`,
+        onclick: ()=>{
+          STATE.selectedClass = homeroomClass;
+          UI.activeTab = "timetable";
+          renderAll();
+        }
+      }));
+    }
+    stats.appendChild(el("span", { class: "stat-pill", text: `${weekPeriods} Periods / wk` }));
+    stats.appendChild(el("span", { class: "stat-pill is-free", text: `${todayFree} Free Today` }));
+    if(todayCovers > 0 || weekCovers > 0){
+      stats.appendChild(el("span", { class: "stat-pill is-cover", text: `${todayCovers} Cover Today${weekCovers > todayCovers ? ` (${weekCovers}/wk)` : ""}` }));
+    }
+  }
 
   // Render horizontal Mon–Sat register for selected teacher
   const grid = $("#teacherRegisterGrid");
   grid.innerHTML = "";
   const cols = [
     { id: "assembly", label: "Assembly", time: "8:40–8:50", pm: false },
-    { id: "zero", label: "Zero Period", time: "8:50–9:00", pm: false },
+    { id: "zero", label: "Zero", time: "8:50–9:00", pm: false },
     { id: "p1", label: "1", time: "9:00", pm: false },
     { id: "p2", label: "2", time: "9:40", pm: false },
     { id: "p3", label: "3", time: "10:20", pm: false },
@@ -4446,53 +4514,109 @@ function renderTeachersView(){
   grid.appendChild(el("div", {
     class: "rg-break-sat",
     style: "grid-column:7;grid-row:7;",
-    title: "No Recess on Saturday (Short Day)"
+    title: "No Recess on Saturday"
   }, [el("span", { class: "rg-break-sat-txt", text: "NO RECESS" })]));
 
   RAW.days.forEach((d, rIdx)=>{
     const rowPos = rIdx + 2;
     const isSat = d === "Sat";
-    grid.appendChild(el("div", { class: "rg-day", style: `grid-column:1;grid-row:${rowPos};` }, [
-      el("span", { text: DAY_FULL[d].toUpperCase() })
+    const isTodayRow = !live.isSunday && d === live.dayKey;
+    const satPeriods = isSat ? RAW.saturdayPeriods : null;
+    grid.appendChild(el("div", { class: "rg-day" + (isSat ? " is-sat" : "") + (isTodayRow ? " is-today" : ""), style: `grid-column:1;grid-row:${rowPos};` }, [
+      el("span", { text: DAY_FULL[d].toUpperCase() }),
+      isTodayRow ? el("span", { class: "today-chip", text: "TODAY" }) : null
     ]));
     cols.forEach((c, cIdx)=>{
       const colPos = cIdx < 5 ? cIdx + 2 : cIdx + 3;
       const posStyle = `grid-column:${colPos};grid-row:${rowPos};`;
+      const isNowCell = isTodayRow && activePeriodId === c.id;
+      const nowCls = isNowCell ? " is-current-period" : "";
+      const nowBadge = isNowCell ? el("span", { class: "now-chip", text: "NOW" }) : null;
+
+      if(c.id === "assembly"){
+        const asmTime = isSat ? "10:45–10:55" : "8:40–8:50";
+        grid.appendChild(el("div", { class: "rg-cell muted" + (isSat ? " is-sat-cell" : "") + nowCls, style: posStyle }, [
+          nowBadge,
+          el("span", { class: "c-time-tag" + (isSat ? " sat-badge" : ""), text: asmTime })
+        ]));
+        return;
+      }
       if(c.id === "zero"){
-        grid.appendChild(el("div", { class: "rg-cell muted", style: posStyle }, [
+        const zeroTime = isSat ? "10:55–11:00" : null;
+        grid.appendChild(el("div", { class: "rg-cell muted" + (isSat ? " is-sat-cell" : "") + nowCls, style: posStyle }, [
+          nowBadge,
           el("div", { class: "c-subj", style: "font-size:10.5px;", text: "Meditation" }),
-          el("div", { class: "c-teacher", style: "font-size:9.8px;", text: "Everyone" })
+          el("div", { class: "c-teacher", style: "font-size:9.8px;", text: "Everyone" }),
+          zeroTime ? el("span", { class: "c-time-tag sat-badge", text: zeroTime }) : null
         ]));
         return;
       }
-if(c.id === "assembly" || (isSat && (c.id === "p5" || c.id === "p6" || c.id === "p7" || c.id === "ctp")) || c.id === "ctp"){
-        grid.appendChild(el("div", { class: "rg-cell muted" + (c.pm ? " pm" : ""), style: posStyle }, [
-          el("span", { text: (!isSat && c.id === "ctp") ? "CTP" : "—" })
+      if(isSat && (c.id === "p5" || c.id === "p6" || c.id === "p7" || c.id === "ctp")){
+        grid.appendChild(el("div", { class: "rg-cell pm muted", style: posStyle }, [
+          el("span", { text: "—" })
         ]));
         return;
       }
+      if(c.id === "ctp"){
+        grid.appendChild(el("div", { class: "rg-cell pm ctp" + nowCls, style: posStyle }, [
+          nowBadge,
+          el("span", { text: "CTP" })
+        ]));
+        return;
+      }
+
+      const satP = isSat ? satPeriods.find(x=>x.id===c.id) : null;
+      const satTimeHint = satP ? `${to12(satP.start)}–${to12(satP.end)}` : null;
       const isAbs = isTeacherAbsentAtPeriod(d, tid, c.id);
       const reg = regularBookingsAt(d, c.id).find(b=>b.teacherId===tid);
       const covCk = teacherCoveringElsewhere(d, c.id, tid, "__none__");
 
       if(isAbs){
-        grid.appendChild(el("div", { class: "rg-cell is-uncovered", style: posStyle }, [
+        grid.appendChild(el("div", { class: "rg-cell is-uncovered" + (isSat ? " is-sat-cell" : "") + nowCls, style: posStyle }, [
+          nowBadge,
           el("span", { class: "c-absent-pill", text: "ABSENT" }),
-          reg ? el("span", { class: "c-teacher", text: classLabel(reg.classKey) }) : null
+          reg ? el("span", { class: "c-teacher", text: classLabel(reg.classKey) }) : null,
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
         ]));
       } else if(covCk){
-        grid.appendChild(el("div", { class: "rg-cell t-cell-cover", style: posStyle }, [
+        const box = el("div", {
+          class: "rg-cell t-cell-cover is-jumpable" + (isSat ? " is-sat-cell" : "") + nowCls,
+          style: posStyle,
+          title: `Click to open ${classLabel(covCk)} timetable`,
+          onclick: ()=>{
+            STATE.selectedClass = covCk;
+            UI.activeTab = "timetable";
+            renderAll();
+          }
+        }, [
+          nowBadge,
           el("div", { class: "c-subj", text: classLabel(covCk) }),
-          el("div", { class: "c-cover-txt", text: "Cover Assigned" })
-        ]));
+          el("div", { class: "c-cover-txt", text: "Cover Assigned" }),
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
+        ]);
+        grid.appendChild(box);
       } else if(reg){
-        grid.appendChild(el("div", { class: "rg-cell" + (c.pm ? " pm" : ""), style: posStyle }, [
+        const box = el("div", {
+          class: "rg-cell t-cell-class is-jumpable" + (c.pm ? " pm" : "") + (isSat ? " is-sat-cell" : "") + nowCls,
+          style: posStyle,
+          title: `Click to open ${classLabel(reg.classKey)} timetable`,
+          onclick: ()=>{
+            STATE.selectedClass = reg.classKey;
+            UI.activeTab = "timetable";
+            renderAll();
+          }
+        }, [
+          nowBadge,
           el("div", { class: "c-subj", text: classLabel(reg.classKey) }),
-          el("div", { class: "c-teacher", text: reg.subject })
-        ]));
+          el("div", { class: "t-subj-chip", text: reg.subject }),
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
+        ]);
+        grid.appendChild(box);
       } else {
-        grid.appendChild(el("div", { class: "rg-cell t-cell-free", style: posStyle }, [
-          el("span", { text: "FREE" })
+        grid.appendChild(el("div", { class: "rg-cell t-cell-free" + (isSat ? " is-sat-cell" : "") + nowCls, style: posStyle }, [
+          nowBadge,
+          el("span", { class: "t-free-chip", text: "FREE" }),
+          satTimeHint ? el("span", { class: "c-time-tag sat-badge", text: satTimeHint }) : null
         ]));
       }
     });
@@ -5020,6 +5144,22 @@ function wire(){
 
   $("#teacherLookupSelect").addEventListener("change", e=>{
     UI.selectedTeacher = e.target.value;
+    renderTeachersView();
+  });
+  const tPrev = $("#teacherPrevBtn");
+  const tNext = $("#teacherNextBtn");
+  if(tPrev) tPrev.addEventListener("click", ()=>{
+    const ids = sortedTeacherIds();
+    if(!ids.length) return;
+    const i = Math.max(0, ids.indexOf(UI.selectedTeacher));
+    UI.selectedTeacher = ids[(i - 1 + ids.length) % ids.length];
+    renderTeachersView();
+  });
+  if(tNext) tNext.addEventListener("click", ()=>{
+    const ids = sortedTeacherIds();
+    if(!ids.length) return;
+    const i = Math.max(0, ids.indexOf(UI.selectedTeacher));
+    UI.selectedTeacher = ids[(i + 1) % ids.length];
     renderTeachersView();
   });
 

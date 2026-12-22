@@ -175,14 +175,24 @@
     <!-- VIEW 4: TEACHERS (Quick Schedule & Free-Period Lookup) -->
     <section class="view-pane hidden" id="pane-teachers">
       <div class="teacher-view-head">
-        <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="teacher-picker-row">
+          <button type="button" class="teacher-step-btn" id="teacherPrevBtn" title="Previous teacher" aria-label="Previous teacher">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
           <div class="class-select-wrap">
-            <select id="teacherLookupSelect" class="class-select" style="min-width:220px;" aria-label="Select teacher"></select>
+            <select id="teacherLookupSelect" class="class-select" style="min-width:230px;" aria-label="Select teacher"></select>
             <svg class="class-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <polyline points="6 9 12 15 18 9"></polyline>
             </svg>
           </div>
-          
+          <button type="button" class="teacher-step-btn" id="teacherNextBtn" title="Next teacher" aria-label="Next teacher">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
+          <span class="teacher-index-pill" id="teacherIndexPill"></span>
         </div>
         <div class="stat-pills" id="teacherStatPills"></div>
       </div>
