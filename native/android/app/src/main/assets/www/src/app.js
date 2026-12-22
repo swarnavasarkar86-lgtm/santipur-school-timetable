@@ -253,7 +253,7 @@ const RAW = {
       "name": "Arup Sarkar"
     },
     "dc": {
-      "name": "Dipannita Chakrabarty"
+      "name": "Dippanita Chakrabarti"
     },
     "sb": {
       "name": "Sitesh Basak"
@@ -292,7 +292,7 @@ const RAW = {
       "name": "Sanghita"
     },
     "principal": {
-      "name": "Riya Banerjee"
+      "name": "Riya Bannerjee"
     },
     "s_biswas": {
       "name": "S. Biswas"
@@ -310,7 +310,7 @@ const RAW = {
       "name": "Debjani Dewanjee"
     },
     "aparabita_mukherjee": {
-      "name": "Aparabita Mukherjee"
+      "name": "Aparajita Mukherjee"
     },
     "paramita": {
       "name": "Paramita"
@@ -1654,7 +1654,7 @@ const RAW = {
           "code": "SB"
         }
       },
-      "note": "'DC' confirmed as Dipannita Chakrabarty."
+      "note": "'DC' confirmed as Dippanita Chakrabarti."
     },
     "IV-Samya": {
       "homeroom": "sb",
@@ -3110,7 +3110,7 @@ const UPDATED_NAMES = {
   aindrila_basu: "Aparna Basak",
   t_paul: "Tania Paul",
   b_saha: "Bishwanath Saha",
-  dc: "Dipannita Chakrabarty",
+  dc: "Dippanita Chakrabarti",
   c_roy: "Chiranjit Roy",
   ds_debojyoti: "Debojyoti Sadhukhan",
   ds_other: "Debojyoti Sadhukhan",
@@ -3122,10 +3122,10 @@ const UPDATED_NAMES = {
   ds_beng: "Sutapa Das",
   rp: "Rittik Parui",
   r_roy: "Rimpa Roy",
-  principal: "Riya Banerjee",
+  principal: "Riya Bannerjee",
   soumya_ghosh: "Soumya Ghosh",
   mousumi_paul: "Mousumi Paul",
-  aparabita_mukherjee: "Aparabita Mukherjee",
+  aparabita_mukherjee: "Aparajita Mukherjee",
   paramita: "Paramita"
 };
 
@@ -4404,16 +4404,30 @@ function toggleTeacherAbsence(tid){
   }, "Absent Desk");
 }
 
+const TEACHER_DROPDOWN_LABELS = {
+  principal: "Principal (Riya Bannerjee)",
+  soumya_ghosh: "Soumya Ghosh (Senior Coordinator)",
+  dc: "Dippanita Chakrabarti (Secondary Coordinator)",
+  ss: "Subhadeep Shina (Librarian)",
+  pratima_maam: "Pratima (Assistant Librarian)",
+  b_sardar: "Bishwanath Sardar (PHE)",
+  t_paul: "Tania Paul (PHE)",
+  aparabita_mukherjee: "Aparajita Mukherjee (Class 1-2 Coordinator)"
+};
+function teacherDropdownLabel(id){
+  return TEACHER_DROPDOWN_LABELS[id] || teacherName(id);
+}
+
 /* ---------------- TEACHERS VIEW (Schedule & Free-Period Lookup) ---------------- */
 function renderTeachersView(){
   const sel = $("#teacherLookupSelect");
   const ids = sortedTeacherIds();
   const prevVal = sel.value;
-  // Rebuild options cleanly whenever names or teacher count change
-  const sig = ids.map(id => `${id}:${teacherName(id)}:${primarySubjectOf(id)}`).join("|");
+  // Rebuild options cleanly whenever names, roles, or teacher count change
+  const sig = ids.map(id => `${id}:${teacherDropdownLabel(id)}`).join("|");
   if(sel.dataset.sig !== sig){
     sel.innerHTML = "";
-    ids.forEach(id=> sel.appendChild(el("option", { value: id, text: `${teacherName(id)} (${primarySubjectOf(id)})` })));
+    ids.forEach(id=> sel.appendChild(el("option", { value: id, text: teacherDropdownLabel(id) })));
     sel.dataset.sig = sig;
   }
   if(!STATE.teachers[UI.selectedTeacher]) UI.selectedTeacher = ids[0] || prevVal;
