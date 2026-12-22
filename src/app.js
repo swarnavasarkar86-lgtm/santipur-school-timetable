@@ -295,7 +295,7 @@ const RAW = {
       "name": "Riya Bannerjee"
     },
     "s_biswas": {
-      "name": "S. Biswas"
+      "name": "Shreya Biswas"
     },
     "rp": {
       "name": "Rittik Parui"
@@ -3126,7 +3126,8 @@ const UPDATED_NAMES = {
   soumya_ghosh: "Soumya Ghosh",
   mousumi_paul: "Mousumi Paul",
   aparabita_mukherjee: "Aparajita Mukherjee",
-  paramita: "Paramita"
+  paramita: "Paramita",
+  s_biswas: "Shreya Biswas"
 };
 
 function stripSalutations(str){
